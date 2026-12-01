@@ -289,10 +289,10 @@
   dependencies:
     lodash "^4.17.21"
 
-"@designliquido/delegua-arquivos@^0.2.0":
-  version "0.2.0"
-  resolved "https://registry.yarnpkg.com/@designliquido/delegua-arquivos/-/delegua-arquivos-0.2.0.tgz#1881b165735a046b07706db4513ede9dfc7aeb3a"
-  integrity sha512-WYHDbIjtbz72IznhvmJ/PrXOSoUrKpU9Wc312LoEGByzo43wxkz1Obmqdccnn6x1i2QuFpXiN+z5LludKMBwXw==
+"@designliquido/delegua-arquivos@^0.2.1":
+  version "0.2.1"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua-arquivos/-/delegua-arquivos-0.2.1.tgz#d28e88b9b144d67e28a4bd3b9edeaaa056f52cf1"
+  integrity sha512-IS8oJ7yZfoXZW5GXGdDiPE1Ch1nd8M3a7LtFXcFscXprx9Dq8SF5w+zU8COJSEsY9yijvrbrNut1++OFkq2lxg==
   dependencies:
     "@designliquido/delegua" "^1.28.7"
 
