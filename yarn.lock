@@ -374,10 +374,15 @@
   resolved "https://registry.yarnpkg.com/@designliquido/delegua-matematica/-/delegua-matematica-0.4.0.tgz#b1b9e06f6bb20040c056503a258275533485b135"
   integrity sha512-h8KdfnSKG98otwzjLvwwFatMGcUQdaKVvS4DUAeIyrmmxQYjkwt1B6TfAvSn79TTXJznYD62qrnVLLNfzX/VOg==
 
-"@designliquido/delegua-tempo@^1.2.0":
-  version "1.2.0"
-  resolved "https://registry.yarnpkg.com/@designliquido/delegua-tempo/-/delegua-tempo-1.2.0.tgz#1ee1f93e48c1f7a80ba6dc18a2de5198bc5640ac"
-  integrity sha512-BdAAlemhsOa8kpA6a/ajsyLgad7mVXK6IeEwNzo0aIH2jmBxd4cYvbi6Usjbb9rZHVE4wbbtbOQP9iPwv0QB4A==
+"@designliquido/delegua-matematica@^0.4.1":
+  version "0.4.1"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua-matematica/-/delegua-matematica-0.4.1.tgz#08d7d8b32b1b94ae262c8f39f838802227969cb8"
+  integrity sha512-b2ZsV6xc0/LuS1ZgW+UbQyO6AQKC9CB7CHnTvLlZazDww0eBXkByZSmn+KYrGEJYs+q9KdOH9RkkFwHiE9JOaw==
+
+"@designliquido/delegua-tempo@^1.2.1":
+  version "1.2.1"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua-tempo/-/delegua-tempo-1.2.1.tgz#079abb0593398d3e936668f5f9eee7154fbd0c59"
+  integrity sha512-UPXTDZslB0VvZKJBPYccqoVK6nP1O6RK4nhEgwCmw+TGQRD85dou0cWSDhlZ39BodceHHrIO1nwDfTzMzhF+8A==
   dependencies:
     dayjs "^1.11.13"
 
@@ -409,10 +414,10 @@
     esprima "^4.0.1"
     lodash.clonedeep "^4.5.0"
 
-"@designliquido/delegua@^1.28.7":
-  version "1.28.7"
-  resolved "https://registry.yarnpkg.com/@designliquido/delegua/-/delegua-1.28.7.tgz#92109dc1360fb352ea1196cb24fcc5714fa913c2"
-  integrity sha512-96AnVSyYEimBBzjk9m5q05nBgtC4vAjIhOdNHnlvP23Mgj/eVYm7AUJO4vea8Gzs5iWLx093RO+nyb3vYG/Y9Q==
+"@designliquido/delegua@^1.28.10":
+  version "1.28.10"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua/-/delegua-1.28.10.tgz#0d89ddfe7e93fac36d4c0dd52bf65bf93f4774b8"
+  integrity sha512-QEa56WBkO+Bxvpd36Dd3LwRb62OWhU2zTmkXNK14palpE/OS5n1lO5mNNIKtwu8WGcR/Ew8AWiKbwFkBf8tuNA==
   dependencies:
     antlr4ts "^0.5.0-alpha.4"
     browser-process-hrtime "^1.0.0"
