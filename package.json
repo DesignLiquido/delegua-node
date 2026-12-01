@@ -35,7 +35,7 @@
         "node-fetch": "2"
     },
     "devDependencies": {
-        "@designliquido/delegua-arquivos": "^0.1.0",
+        "@designliquido/delegua-arquivos": "^0.2.0",
         "@designliquido/delegua-brasil": "^0.0.1",
         "@designliquido/delegua-criptografia": "^0.3.4",
         "@designliquido/delegua-csv": "^0.0.3",

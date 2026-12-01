@@ -289,12 +289,12 @@
   dependencies:
     lodash "^4.17.21"
 
-"@designliquido/delegua-arquivos@^0.1.0":
-  version "0.1.0"
-  resolved "https://registry.yarnpkg.com/@designliquido/delegua-arquivos/-/delegua-arquivos-0.1.0.tgz#44aef1596d30f11b8e702b2885a2cc36d914e561"
-  integrity sha512-uQbYahZePN/PGuH0zW4Lh0Oweetgt1pmhipPa9i0uwllrjksslL2mQxLq836HV0uNeDajFuTM7AcItK2/hSv6Q==
+"@designliquido/delegua-arquivos@^0.2.0":
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua-arquivos/-/delegua-arquivos-0.2.0.tgz#1881b165735a046b07706db4513ede9dfc7aeb3a"
+  integrity sha512-WYHDbIjtbz72IznhvmJ/PrXOSoUrKpU9Wc312LoEGByzo43wxkz1Obmqdccnn6x1i2QuFpXiN+z5LludKMBwXw==
   dependencies:
-    "@designliquido/delegua" "^1.26.1"
+    "@designliquido/delegua" "^1.28.7"
 
 "@designliquido/delegua-brasil@^0.0.1":
   version "0.0.1"
@@ -404,17 +404,7 @@
     esprima "^4.0.1"
     lodash.clonedeep "^4.5.0"
 
-"@designliquido/delegua@^1.26.1":
-  version "1.26.1"
-  resolved "https://registry.yarnpkg.com/@designliquido/delegua/-/delegua-1.26.1.tgz#fdc76eb900fad9dfd71599759f048bdec3344ddf"
-  integrity sha512-aBH3E3XDcEV4xjlNNAssR6TPb4d2FxtQcWv09UCjWvUDntcyerja9Z74OtokGwPphnZR5PYGFTnSxVdBusvcQA==
-  dependencies:
-    antlr4ts "^0.5.0-alpha.4"
-    browser-process-hrtime "^1.0.0"
-    esprima "^4.0.1"
-    lodash.clonedeep "^4.5.0"
-
-"@designliquido/delegua@^1.28.10":
+"@designliquido/delegua@^1.28.10", "@designliquido/delegua@^1.28.7":
   version "1.28.10"
   resolved "https://registry.yarnpkg.com/@designliquido/delegua/-/delegua-1.28.10.tgz#0d89ddfe7e93fac36d4c0dd52bf65bf93f4774b8"
   integrity sha512-QEa56WBkO+Bxvpd36Dd3LwRb62OWhU2zTmkXNK14palpE/OS5n1lO5mNNIKtwu8WGcR/Ew8AWiKbwFkBf8tuNA==
