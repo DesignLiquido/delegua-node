@@ -11,6 +11,8 @@ import { DeleguaModulo, FuncaoPadrao } from '@designliquido/delegua/interpretado
  *   var processo = importar("processo")
  *   processo.sair(1)
  *   processo.escreverErro("falhou")
+ *   processo.escreverSemQuebra("50%")        // stdout, sem quebra de linha
+ *   processo.ehTerminal(1)                  // verdadeiro se stdout é um terminal com sequências ANSI
  *   processo.sistemaOperacional()           // "windows" | "darwin" | "linux" | ...
  *   processo.arquitetura()                  // "amd64" | "arm64" | ...
  *   processo.variavelAmbiente("HOME")       // texto ou nulo
@@ -47,6 +49,23 @@ export function nomeArquitetura(arquitetura: string = process.arch): string {
         default:
             return 'desconhecida';
     }
+}
+
+/**
+ * Se o descritor (0: stdin, 1: stdout, 2: stderr) é um terminal que interpreta sequências
+ * ANSI, como `processo.ehTerminal` do delegua-llvm. No Windows, o Node.js já ativa essas
+ * sequências nos consoles; nos demais sistemas, TERM=dumb indica um terminal sem elas.
+ */
+export function ehTerminalDescritor(
+    descritor: number,
+    fluxos: { isTTY?: boolean }[] = [process.stdin, process.stdout, process.stderr],
+    plataforma: string = process.platform,
+    termo: string | undefined = process.env.TERM
+): boolean {
+    if (!Number.isInteger(descritor) || descritor < 0 || descritor > 2) return false;
+    if (!fluxos[descritor]?.isTTY) return false;
+    if (descritor === 0 || plataforma === 'win32') return true;
+    return termo !== 'dumb';
 }
 
 /**
@@ -180,6 +199,13 @@ export function criarModuloProcesso(): DeleguaModulo {
                 process.stderr.write(`${texto ?? ''}\n`);
             },
         ],
+        escreverSemQuebra: [
+            1,
+            async (_interpretador: any, texto: string) => {
+                process.stdout.write(`${texto ?? ''}`);
+            },
+        ],
+        ehTerminal: [1, async (_interpretador: any, descritor: number) => ehTerminalDescritor(Number(descritor))],
         sistemaOperacional: [0, async () => nomeSistemaOperacional()],
         arquitetura: [0, async () => nomeArquitetura()],
         variavelAmbiente: [1, async (_interpretador: any, nome: string) => (nome ? process.env[nome] ?? null : null)],
