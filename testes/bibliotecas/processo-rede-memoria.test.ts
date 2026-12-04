@@ -4,6 +4,7 @@ import carregarBiblioteca from '../../fontes/mecanismo-importacao-bibliotecas';
 import {
     citarArgumentoWindows,
     criarModuloProcesso,
+    ehTerminalDescritor,
     nomeArquitetura,
     nomeSistemaOperacional,
     prepararExecucao,
@@ -73,6 +74,29 @@ describe('Biblioteca processo', () => {
         expect(saida).toBe('ola');
         expect(await chamar(modulo, 'ultimoCodigoSaida')).toBe(7);
         expect(await chamar(modulo, 'executar', 'programa-que-nao-existe-xyz', [])).toBe(-1);
+    });
+
+    it('ehTerminal: só terminais, e TERM=dumb fora do Windows', () => {
+        const fluxos = [{ isTTY: true }, { isTTY: true }, { isTTY: false }];
+        expect(ehTerminalDescritor(1, fluxos, 'linux', 'xterm-256color')).toBe(true);
+        expect(ehTerminalDescritor(2, fluxos, 'linux', 'xterm-256color')).toBe(false);
+        expect(ehTerminalDescritor(1, fluxos, 'linux', 'dumb')).toBe(false);
+        expect(ehTerminalDescritor(0, fluxos, 'linux', 'dumb')).toBe(true);
+        expect(ehTerminalDescritor(1, fluxos, 'win32', 'dumb')).toBe(true);
+        expect(ehTerminalDescritor(3, fluxos, 'linux', 'xterm')).toBe(false);
+        expect(ehTerminalDescritor(1, [{}, {}, {}], 'linux', 'xterm')).toBe(false);
+    });
+
+    it('escreverSemQuebra escreve na saída padrão sem quebra de linha', async () => {
+        const modulo = criarModuloProcesso();
+        const escrita = jest.spyOn(process.stdout, 'write').mockImplementation(() => true);
+        try {
+            await chamar(modulo, 'escreverSemQuebra', '50%');
+            expect(escrita).toHaveBeenCalledWith('50%');
+        } finally {
+            escrita.mockRestore();
+        }
+        expect(typeof (await chamar(modulo, 'ehTerminal', 1))).toBe('boolean');
     });
 
     it('variáveis de ambiente: nulo quando ausente', async () => {
