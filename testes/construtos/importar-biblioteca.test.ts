@@ -14,6 +14,12 @@ describe('Importar Biblioteca', () => {
         expect(importarBiblioteca.nomeBiblioteca).toBe(nomeBiblioteca);
     });
 
+    it('Deve informar o tipo módulo, sem depender do nome da classe', () => {
+        const importarBiblioteca = new ImportarBiblioteca(1, 1, 'json');
+
+        expect(importarBiblioteca.tipo).toBe('módulo');
+    });
+
     it('Deve aceitar visitante e chamar o método correto', async () => {
         const importarBiblioteca = new ImportarBiblioteca(1, 1, 'teste');
 

@@ -15,6 +15,12 @@ describe('Módulo de Declarações', () => {
         expect(moduloDeclaracoes.declaracoes).toBe(declaracoes);
     });
 
+    it('Deve informar o tipo módulo, sem depender do nome da classe', () => {
+        const moduloDeclaracoes = new ModuloDeclaracoes(1, 1, []);
+
+        expect(moduloDeclaracoes.tipo).toBe('módulo');
+    });
+
     it('Deve aceitar visitante e chamar o método correto', async () => {
         const moduloDeclaracoes = new ModuloDeclaracoes(1, 1, []);
 
