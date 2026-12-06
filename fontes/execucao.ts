@@ -4,6 +4,7 @@ import { Command } from 'commander';
 
 import { Delegua } from './delegua';
 import { AdaptadorDapDelegua } from './depuracao';
+import { ErroImportacao } from './excecoes';
 
 export const extensoesDialetos: { [extensao: string]: string } = {
     '.alg': 'visualg',
@@ -156,13 +157,22 @@ const principal = async () => {
                 );
             }
 
-            await delegua.executarCodigoPorArquivo(
-                codigoOuNomeArquivo,
-                dialeto,
-                opcoes.performance,
-                usarDepuradorPadrao,
-                argumentosPrograma
-            );
+            try {
+                await delegua.executarCodigoPorArquivo(
+                    codigoOuNomeArquivo,
+                    dialeto,
+                    opcoes.performance,
+                    usarDepuradorPadrao,
+                    argumentosPrograma
+                );
+            } catch (erro) {
+                if (!(erro instanceof ErroImportacao)) {
+                    throw erro;
+                }
+
+                console.error(erro.message);
+                process.exitCode = 1;
+            }
         }
     } else {
         delegua.iniciarLair(opcoes.dialeto || 'delegua');
