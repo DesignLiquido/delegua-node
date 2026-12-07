@@ -12,6 +12,8 @@ Implementados diretamente no `delegua-node` (não são pacotes npm) e importados
 | `rede` | `rede.ts` | Soquetes TCP com tempo limite: `escutar`, `portaLocal`, `aceitar`, `conectar`, `ler`, `lerAte`, `escrever`, `escreverArquivo`, `fechar`, `ultimoErro`, `codificarComponenteUrl`, `decodificarComponenteUrl` |
 | `memoria` | `memoria.ts` | Memória bruta para FFI (koffi): `alocar`, `liberar`, `ler*`/`escrever*` em deslocamento, `textoDe`, `deslocar`, `copiar`, `tamanhoPonteiro` |
 
+Assinaturas e documentação desses módulos ficam em `definicoes-embutidas.ts` (um teste confere membros e aridades com as realizações). `yarn gerar-definicoes-modulos` as publica, junto com as das bibliotecas npm que têm `delegua-modulo`, em `definicoes-modulos.json`, lido por editores.
+
 Observações:
 
 - `processo.executar` não passa por um shell. No Windows, `executar("npm", ...)` encontra `npm.cmd` no `PATH`; arquivos de lote são executados pelo `cmd.exe`, e argumentos com `%`, `"` ou quebras de linha são recusados, porque o `cmd.exe` os interpretaria.

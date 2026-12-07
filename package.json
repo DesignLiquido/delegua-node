@@ -11,13 +11,17 @@
         "registry": "https://registry.npmjs.org"
     },
     "scripts": {
-        "empacotar": "yarn rimraf ./dist && yarn tsc && yarn copyfiles -V ./bin/delegua ./bin/delegua.cmd ./bin/delegua-dap ./bin/delegua-dap.cmd ./dist && yarn copyfiles -V ./package.json ./README.md ./LICENSE ./dist",
+        "empacotar": "yarn rimraf ./dist && yarn gerar-definicoes-modulos && yarn tsc && yarn copyfiles -V ./bin/delegua ./bin/delegua.cmd ./bin/delegua-dap ./bin/delegua-dap.cmd ./dist && yarn copyfiles -V ./package.json ./README.md ./LICENSE ./definicoes-modulos.json ./dist",
+        "gerar-definicoes-modulos": "node ferramentas/gerar-definicoes-modulos.js",
         "testes-unitarios": "yarn jest --coverage",
         "testes:egua": "./bin/delegua-ts --dialeto egua exemplos/dialetos/egua-classico/testes.egua",
         "testes:delegua:bhaskara": "./bin/delegua-ts exemplos/dialetos/egua-classico/bhaskara.egua",
         "testes:delegua:fibonacci": "./bin/delegua-ts exemplos/dialetos/egua-classico/fibonacci.egua",
         "testes:egua-classico": "./bin/delegua-ts --dialeto egua exemplos/dialetos/egua-classico/testes.egua",
         "testes:servidor-depuracao": "yarn ts-node ./fontes/depuracao/servidor-depuracao.ts"
+    },
+    "delegua": {
+        "definicoesModulos": "./definicoes-modulos.json"
     },
     "dependencies": {
         "@designliquido/birl": "^0.6.21",
