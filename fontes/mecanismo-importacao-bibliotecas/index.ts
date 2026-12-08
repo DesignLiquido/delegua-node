@@ -236,26 +236,29 @@ const importarPacoteExternoCompleto = async (nome: string) => {
     return await importarPacoteCaminhoBase(nome);
 };
 
+/** Bibliotecas npm de Delégua, pelo nome usado em `importar(...)` (com e sem acentos). */
+export const BIBLIOTECAS_DELEGUA: { [nome: string]: string } = {
+    arquivos: '@designliquido/delegua-arquivos',
+    brasil: '@designliquido/delegua-brasil',
+    criptografia: '@designliquido/delegua-criptografia',
+    csv: '@designliquido/delegua-csv',
+    dados: '@designliquido/delegua-dados',
+    entidades: '@designliquido/delegua-entidades',
+    estatistica: '@designliquido/delegua-estatistica',
+    estatística: '@designliquido/delegua-estatistica',
+    fisica: '@designliquido/delegua-fisica',
+    física: '@designliquido/delegua-fisica',
+    http: '@designliquido/delegua-http',
+    imagens: '@designliquido/delegua-imagens',
+    json: '@designliquido/delegua-json',
+    matematica: '@designliquido/delegua-matematica',
+    matemática: '@designliquido/delegua-matematica',
+    tempo: '@designliquido/delegua-tempo',
+    yaml: '@designliquido/delegua-yaml',
+};
+
 export const verificarModulosDelegua = (nome: string): string | boolean => {
-    const modulos = {
-        arquivos: '@designliquido/delegua-arquivos',
-        brasil: '@designliquido/delegua-brasil',
-        criptografia: '@designliquido/delegua-criptografia',
-        csv: '@designliquido/delegua-csv',
-        dados: '@designliquido/delegua-dados',
-        entidades: '@designliquido/delegua-entidades',
-        estatistica: '@designliquido/delegua-estatistica',
-        estatística: '@designliquido/delegua-estatistica',
-        fisica: '@designliquido/delegua-fisica',
-        física: '@designliquido/delegua-fisica',
-        http: '@designliquido/delegua-http',
-        imagens: '@designliquido/delegua-imagens',
-        json: '@designliquido/delegua-json',
-        matematica: '@designliquido/delegua-matematica',
-        matemática: '@designliquido/delegua-matematica',
-        tempo: '@designliquido/delegua-tempo',
-        yaml: '@designliquido/delegua-yaml',
-    };
+    const modulos = BIBLIOTECAS_DELEGUA;
 
     if (Object.keys(modulos).includes(nome.toLowerCase())) {
         return modulos[nome.toLowerCase()].toString();

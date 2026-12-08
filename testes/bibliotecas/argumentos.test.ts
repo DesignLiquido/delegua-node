@@ -64,6 +64,20 @@ describe('Biblioteca Argumentos', () => {
         });
     });
 
+    describe('quantidadeArgumentos e argumento', () => {
+        it('Conta os argumentos e os lê por índice, com texto vazio fora do intervalo', async () => {
+            const modulo = criarModuloArgumentos(['entrada.txt', '--saida=x']);
+            const quantidade = modulo.componentes['quantidadeArgumentos'] as FuncaoPadrao;
+            const argumento = modulo.componentes['argumento'] as FuncaoPadrao;
+            expect(await quantidade.chamar({} as any, [], null)).toBe(2);
+            expect(await argumento.chamar({} as any, [0], null)).toBe('entrada.txt');
+            expect(await argumento.chamar({} as any, [1], null)).toBe('--saida=x');
+            expect(await argumento.chamar({} as any, [2], null)).toBe('');
+            expect(await argumento.chamar({} as any, [-1], null)).toBe('');
+            expect(await argumento.chamar({} as any, [0.5], null)).toBe('');
+        });
+    });
+
     describe('temArgumento', () => {
         it('Retorna verdadeiro para argumento presente', async () => {
             const modulo = criarModuloArgumentos(['--verbose']);

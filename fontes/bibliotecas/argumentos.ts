@@ -37,6 +37,18 @@ export function criarModuloArgumentos(argumentosRaw: string[]): DeleguaModulo {
     modulo.componentes['argumentosNomeados'] = { ...nomeados } as any;
     modulo.componentes['quantidade'] = argumentosRaw.length as any;
 
+    modulo.componentes['quantidadeArgumentos'] = new FuncaoPadrao(
+        0,
+        async (_interpretador: any) => argumentosRaw.length
+    );
+
+    // Fora do intervalo (ou com índice não inteiro), texto vazio, como no delegua-llvm.
+    modulo.componentes['argumento'] = new FuncaoPadrao(
+        1,
+        async (_interpretador: any, indice: number) =>
+            Number.isInteger(indice) && indice >= 0 && indice < argumentosRaw.length ? argumentosRaw[indice] : ''
+    );
+
     modulo.componentes['temArgumento'] = new FuncaoPadrao(
         1,
         async (_interpretador: any, nome: string) => nome in nomeados

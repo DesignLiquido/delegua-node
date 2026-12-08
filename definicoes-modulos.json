@@ -1,0 +1,3270 @@
+{
+    "versaoFormato": 1,
+    "realizacao": "node",
+    "modulos": {
+        "argumentos": {
+            "documentacao": "Argumentos da linha de comando do programa, sem o caminho do próprio executável. Opções podem ser escritas como `--nome valor`, `--nome=valor` ou `-n valor`.\n\n```delegua\nvar argumentos = importar(\"argumentos\")\nescreva(argumentos.quantidade)\nescreva(argumentos.obterArgumento(\"saida\", \"padrao.txt\"))\n```",
+            "membros": {
+                "argumentos": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto[]",
+                    "ehValor": true,
+                    "documentacao": "Todos os argumentos, como vetor de textos."
+                },
+                "argumentosNomeados": {
+                    "argumentos": [],
+                    "tipoRetorno": "dicionário",
+                    "ehValor": true,
+                    "documentacao": "Opções da linha de comando, por nome: `--nome=valor`, `--nome valor`, `-n valor`, ou `verdadeiro` para uma opção sem valor. O valor seguinte só é da opção se não começar com `-`."
+                },
+                "quantidade": {
+                    "argumentos": [],
+                    "tipoRetorno": "inteiro",
+                    "ehValor": true,
+                    "documentacao": "Quantidade de argumentos informados ao programa."
+                },
+                "quantidadeArgumentos": {
+                    "argumentos": [],
+                    "tipoRetorno": "inteiro",
+                    "documentacao": "Quantidade de argumentos informados ao programa."
+                },
+                "argumento": {
+                    "argumentos": [
+                        {
+                            "nome": "indice",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Argumento de índice `indice` (a partir de 0), ou texto vazio fora do intervalo."
+                },
+                "temArgumento": {
+                    "argumentos": [
+                        {
+                            "nome": "nome",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico",
+                    "documentacao": "Se a opção `nome` foi informada."
+                },
+                "obterArgumento": {
+                    "argumentos": [
+                        {
+                            "nome": "nome",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "padrao",
+                            "tipo": "qualquer"
+                        }
+                    ],
+                    "tipoRetorno": "qualquer",
+                    "documentacao": "Valor da opção `nome`, ou `padrao` se ela não foi informada."
+                }
+            }
+        },
+        "arquivos": {
+            "membros": {
+                "abrir": {
+                    "argumentos": [
+                        {
+                            "nome": "caminhoArquivo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "Arquivo"
+                },
+                "diretorioAtual": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto"
+                },
+                "diretorioExiste": {
+                    "argumentos": [
+                        {
+                            "nome": "caminhoArquivo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "eArquivo": {
+                    "argumentos": [
+                        {
+                            "nome": "caminhoArquivo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "éArquivo": {
+                    "argumentos": [
+                        {
+                            "nome": "caminhoArquivo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "eDiretorio": {
+                    "argumentos": [
+                        {
+                            "nome": "caminhoArquivo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "éDiretório": {
+                    "argumentos": [
+                        {
+                            "nome": "caminhoArquivo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "existe": {
+                    "argumentos": [
+                        {
+                            "nome": "caminho",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "criarDiretorio": {
+                    "argumentos": [
+                        {
+                            "nome": "caminho",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "remover": {
+                    "argumentos": [
+                        {
+                            "nome": "caminho",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "renomear": {
+                    "argumentos": [
+                        {
+                            "nome": "origem",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "destino",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "listarDiretorio": {
+                    "argumentos": [
+                        {
+                            "nome": "caminho",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto[]"
+                },
+                "criarDiretorioTemporario": {
+                    "argumentos": [
+                        {
+                            "nome": "diretorioPai",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "prefixo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "diretorioPessoal": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto"
+                },
+                "lerTexto": {
+                    "argumentos": [
+                        {
+                            "nome": "caminho",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "escreverTexto": {
+                    "argumentos": [
+                        {
+                            "nome": "caminho",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "conteudo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "definirPermissoes": {
+                    "argumentos": [
+                        {
+                            "nome": "caminho",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "modo",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "juntarCaminhos": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "parte",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "diretorioPai": {
+                    "argumentos": [
+                        {
+                            "nome": "caminho",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "nomeBase": {
+                    "argumentos": [
+                        {
+                            "nome": "caminho",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "caminhoAbsoluto": {
+                    "argumentos": [
+                        {
+                            "nome": "caminho",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                }
+            },
+            "classes": {
+                "Arquivo": {
+                    "metodos": {
+                        "eArquivo": {
+                            "argumentos": [],
+                            "tipoRetorno": "lógico"
+                        },
+                        "eDiretorio": {
+                            "argumentos": [],
+                            "tipoRetorno": "lógico"
+                        },
+                        "escrever": {
+                            "argumentos": [
+                                {
+                                    "nome": "conteudo",
+                                    "tipo": "texto"
+                                }
+                            ],
+                            "tipoRetorno": "vazio"
+                        },
+                        "paraTexto": {
+                            "argumentos": [],
+                            "tipoRetorno": "texto"
+                        },
+                        "recarregar": {
+                            "argumentos": [],
+                            "tipoRetorno": "vazio"
+                        },
+                        "sobrescrever": {
+                            "argumentos": [
+                                {
+                                    "nome": "conteudo",
+                                    "tipo": "texto"
+                                }
+                            ],
+                            "tipoRetorno": "vazio"
+                        }
+                    }
+                }
+            }
+        },
+        "brasil": {
+            "membros": {
+                "cpfValido": {
+                    "argumentos": [
+                        {
+                            "nome": "cpf",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarCpf": {
+                    "argumentos": [
+                        {
+                            "nome": "cpf",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparCpf": {
+                    "argumentos": [
+                        {
+                            "nome": "cpf",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "gerarCpf": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto"
+                },
+                "cnpjValido": {
+                    "argumentos": [
+                        {
+                            "nome": "cnpj",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarCnpj": {
+                    "argumentos": [
+                        {
+                            "nome": "cnpj",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparCnpj": {
+                    "argumentos": [
+                        {
+                            "nome": "cnpj",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "gerarCnpj": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto"
+                },
+                "cnhValida": {
+                    "argumentos": [
+                        {
+                            "nome": "cnh",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarCnh": {
+                    "argumentos": [
+                        {
+                            "nome": "cnh",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparCnh": {
+                    "argumentos": [
+                        {
+                            "nome": "cnh",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "gerarCnh": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto"
+                },
+                "pisValido": {
+                    "argumentos": [
+                        {
+                            "nome": "pis",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarPis": {
+                    "argumentos": [
+                        {
+                            "nome": "pis",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparPis": {
+                    "argumentos": [
+                        {
+                            "nome": "pis",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "gerarPis": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto"
+                },
+                "passaporteValido": {
+                    "argumentos": [
+                        {
+                            "nome": "passaporte",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarPassaporte": {
+                    "argumentos": [
+                        {
+                            "nome": "passaporte",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparPassaporte": {
+                    "argumentos": [
+                        {
+                            "nome": "passaporte",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "gerarPassaporte": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto"
+                },
+                "placaVeiculoValida": {
+                    "argumentos": [
+                        {
+                            "nome": "placa",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarPlacaVeiculo": {
+                    "argumentos": [
+                        {
+                            "nome": "placa",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparPlacaVeiculo": {
+                    "argumentos": [
+                        {
+                            "nome": "placa",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "gerarPlacaVeiculo": {
+                    "argumentos": [
+                        {
+                            "nome": "formato",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "obterFormatoPlacaVeiculo": {
+                    "argumentos": [
+                        {
+                            "nome": "placa",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "qualquer"
+                },
+                "renavamValido": {
+                    "argumentos": [
+                        {
+                            "nome": "renavam",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "inscricaoEstadualValida": {
+                    "argumentos": [
+                        {
+                            "nome": "uf",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "inscricao",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "contaBancariaValida": {
+                    "argumentos": [
+                        {
+                            "nome": "conta",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "processoJuridicoValido": {
+                    "argumentos": [
+                        {
+                            "nome": "processo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarProcessoJuridico": {
+                    "argumentos": [
+                        {
+                            "nome": "processo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparProcessoJuridico": {
+                    "argumentos": [
+                        {
+                            "nome": "processo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "gerarProcessoJuridico": {
+                    "argumentos": [
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "qualquer"
+                },
+                "naturezaJuridicaValida": {
+                    "argumentos": [
+                        {
+                            "nome": "codigo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarNaturezaJuridica": {
+                    "argumentos": [
+                        {
+                            "nome": "codigo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparNaturezaJuridica": {
+                    "argumentos": [
+                        {
+                            "nome": "codigo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "gerarNaturezaJuridica": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto"
+                },
+                "obterNaturezasJuridicas": {
+                    "argumentos": [],
+                    "tipoRetorno": "dicionário"
+                },
+                "cepValido": {
+                    "argumentos": [
+                        {
+                            "nome": "cep",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarCep": {
+                    "argumentos": [
+                        {
+                            "nome": "cep",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparCep": {
+                    "argumentos": [
+                        {
+                            "nome": "cep",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "gerarCep": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto"
+                },
+                "obterEnderecoPorCep": {
+                    "argumentos": [
+                        {
+                            "nome": "cep",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "qualquer"
+                },
+                "obterCepPorEndereco": {
+                    "argumentos": [
+                        {
+                            "nome": "unidadeFederativa",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "cidade",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "logradouro",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "boletoValido": {
+                    "argumentos": [
+                        {
+                            "nome": "boleto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarBoleto": {
+                    "argumentos": [
+                        {
+                            "nome": "boleto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparBoleto": {
+                    "argumentos": [
+                        {
+                            "nome": "boleto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "gerarBoleto": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto"
+                },
+                "obterInfoBoleto": {
+                    "argumentos": [
+                        {
+                            "nome": "boleto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "dicionário"
+                },
+                "formatarMoeda": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "analisarMoeda": {
+                    "argumentos": [
+                        {
+                            "nome": "moeda",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "telefoneValido": {
+                    "argumentos": [
+                        {
+                            "nome": "telefone",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarTelefone": {
+                    "argumentos": [
+                        {
+                            "nome": "telefone",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparTelefone": {
+                    "argumentos": [
+                        {
+                            "nome": "telefone",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "celularValido": {
+                    "argumentos": [
+                        {
+                            "nome": "telefone",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "telefoneFixoValido": {
+                    "argumentos": [
+                        {
+                            "nome": "telefone",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "gerarTelefone": {
+                    "argumentos": [
+                        {
+                            "nome": "tipo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "emailValido": {
+                    "argumentos": [
+                        {
+                            "nome": "email",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "tituloEleitorValido": {
+                    "argumentos": [
+                        {
+                            "nome": "titulo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "formatarTituloEleitor": {
+                    "argumentos": [
+                        {
+                            "nome": "titulo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "limparTituloEleitor": {
+                    "argumentos": [
+                        {
+                            "nome": "titulo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "gerarTituloEleitor": {
+                    "argumentos": [
+                        {
+                            "nome": "codigoEstado",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "obterEstados": {
+                    "argumentos": [],
+                    "tipoRetorno": "vetor"
+                },
+                "obterCidades": {
+                    "argumentos": [
+                        {
+                            "nome": "codigoEstado",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "obterMunicipioPorCodigo": {
+                    "argumentos": [
+                        {
+                            "nome": "codigo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "obterMunicipioPorNome": {
+                    "argumentos": [
+                        {
+                            "nome": "nomeMunicipio",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "uf",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "obterFeriados": {
+                    "argumentos": [
+                        {
+                            "nome": "ano",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "codigoEstado",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "ehFeriado": {
+                    "argumentos": [
+                        {
+                            "nome": "data",
+                            "tipo": "qualquer"
+                        },
+                        {
+                            "nome": "codigoEstado",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "capitalizar": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                }
+            }
+        },
+        "criptografia": {
+            "membros": {
+                "md5": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.md5(texto)`\n\nGera uma dispersão (_hash_) MD5 de um texto.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar meuTexto = \"Olá Mundo\"\nescreva(criptografia.md5(meuTexto)) // \"7141e6862d77e5c2a8e2f60a77a153cd\"\n"
+                },
+                "sha1": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.sha1(texto)`\n\nGera uma dispersão (_hash_) SHA-1 de um texto.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar meuTexto = \"Olá Mundo\"\nescreva(criptografia.sha1(meuTexto)) // Gera um hash SHA-1\n```\n"
+                },
+                "sha256": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.sha256(texto)`\n\nGera uma dispersão (_hash_) SHA-256 de um texto.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar meuTexto = \"Olá Mundo\"\nescreva(criptografia.sha256(meuTexto)) // Gera um hash SHA-256\n```\n"
+                },
+                "sha512": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.sha512(texto)`\n\nGera uma dispersão (_hash_) SHA-512 de um texto.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar meuTexto = \"Olá Mundo\"\nescreva(criptografia.sha512(meuTexto)) // Gera um hash SHA-512\n```\n"
+                },
+                "hmacSha256": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "chave",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.hmacSha256(texto, chave)`\n\nGera um código de autenticação de mensagem (HMAC) usando SHA-256.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar mensagem = \"mensagem\"\nvar chave = \"chave-secreta\"\nescreva(criptografia.hmacSha256(mensagem, chave)) // Gera um HMAC SHA-256\n```\n"
+                },
+                "hmacSha512": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "chave",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.hmacSha512(texto, chave)`\n\nGera um código de autenticação de mensagem (HMAC) usando SHA-512.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar mensagem = \"mensagem\"\nvar chave = \"chave-secreta\"\nescreva(criptografia.hmacSha512(mensagem, chave)) // Gera um HMAC SHA-512\n```\n"
+                },
+                "gerarBytesAleatorios": {
+                    "argumentos": [
+                        {
+                            "nome": "tamanho",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "bytes",
+                    "documentacao": "# `criptografia.gerarBytesAleatorios(tamanho)`\n\nGera bytes aleatórios criptograficamente seguros.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar bytes = criptografia.gerarBytesAleatorios(16)\nescreva(bytes) // Gera 16 bytes aleatórios\n```\n"
+                },
+                "gerarTextoAleatorio": {
+                    "argumentos": [
+                        {
+                            "nome": "tamanho",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.gerarTextoAleatorio(tamanho)`\n\nGera uma string aleatória em formato hexadecimal.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar textoAleatorio = criptografia.gerarTextoAleatorio(16)\nescreva(textoAleatorio) // Gera texto hexadecimal aleatório de 16 bytes\n```\n"
+                },
+                "gerarUuid": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.gerarUuid()`\n\nGera um identificador único universal (UUID) versão 4.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar uuid = criptografia.gerarUuid()\nescreva(uuid) // Ex: \"f47ac10b-58cc-4372-a567-0e02b2c3d479\"\n```\n"
+                },
+                "codificarBase64": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.codificarBase64(texto)`\n\nCodifica um texto em formato Base64.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar texto = \"Texto para codificar\"\nescreva(criptografia.codificarBase64(texto)) // Retorna texto em Base64\n```\n"
+                },
+                "decodificarBase64": {
+                    "argumentos": [
+                        {
+                            "nome": "textoBase64",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.decodificarBase64(textoBase64)`\n\nDecodifica um texto em formato Base64.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar codificado = criptografia.codificarBase64(\"Olá\")\nvar decodificado = criptografia.decodificarBase64(codificado)\nescreva(decodificado) // \"Olá\"\n```\n"
+                },
+                "criptografarAes256": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "chave",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "dicionário",
+                    "documentacao": "# `criptografia.criptografarAes256(texto, chave)`\n\nCriptografa um texto usando AES-256-GCM (modo autenticado).\nO authTag é automaticamente incluído no resultado para garantir segurança em ambos os ambientes.\n\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar texto = \"Mensagem secreta\"\nvar chave = \"minha-chave-super-secreta-aqui!\" // 32 caracteres\nvar resultado = criptografia.criptografarAes256(texto, chave)\nescreva(resultado.textoCriptografado) // Texto criptografado (com authTag embutido)\nescreva(resultado.iv) // Vetor de inicialização\n```\n"
+                },
+                "descriptografarAes256": {
+                    "argumentos": [
+                        {
+                            "nome": "textoCriptografado",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "chave",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "iv",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.descriptografarAes256(textoCriptografado, chave, iv)`\n\nDescriptografa um texto criptografado com AES-256-GCM.\nO authTag é automaticamente extraído do texto criptografado - não é necessário passá-lo separadamente.\nAPI unificada: funciona identicamente em Node.js e navegadores.\n\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar chave = \"minha-chave-super-secreta-aqui!\"\nvar resultado = criptografia.criptografarAes256(\"Mensagem secreta\", chave)\n\n// Descriptografar - mesma API em Node.js e navegador!\nvar descriptografado = criptografia.descriptografarAes256(\n    resultado.textoCriptografado,\n    chave,\n    resultado.iv\n)\nescreva(descriptografado) // \"Mensagem secreta\"\n```\n"
+                },
+                "gerarParChavesRsa": {
+                    "argumentos": [
+                        {
+                            "nome": "tamanhoChave",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "dicionário",
+                    "documentacao": "# `criptografia.gerarParChavesRsa(tamanhoChave)`\n\nGera um par de chaves RSA (pública e privada).\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar par = criptografia.gerarParChavesRsa(2048)\nescreva(par.chavePublica) // Chave pública em formato PEM\nescreva(par.chavePrivada) // Chave privada em formato PEM\n```\n"
+                },
+                "gerarParChavesRsaAssinatura": {
+                    "argumentos": [
+                        {
+                            "nome": "tamanhoModulo",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "dicionário",
+                    "documentacao": "# `criptografia.gerarParChavesRsaAssinatura(tamanhoModulo)`\n\nGera um par de chaves RSA (pública e privada) para assinatura digital.\n\n\n ## Exemplo de Código\nvar criptografia = importar(\"criptografia\")\nvar par = criptografia.gerarParChavesRsaAssinatura(2048)\nvar documento = \"Texto importante\"\nvar assinatura = criptografia.assinarRsa(documento, par.chavePrivada)\nvar valida = criptografia.verificarAssinaturaRsa(documento, assinatura, par.chavePublica)\nescreva(valida) // verdadeiro\n```\n"
+                },
+                "criptografarRsa": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "chavePublica",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.criptografarRsa(texto, chavePublica)`\n\nCriptografa um texto usando uma chave pública RSA.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar par = criptografia.gerarParChavesRsa(2048)\nvar texto = \"Mensagem confidencial\"\nvar criptografado = criptografia.criptografarRsa(texto, par.chavePublica)\nescreva(criptografado) // Texto criptografado em Base64\n```\n"
+                },
+                "assinarRsa": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "chavePrivada",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.assinarRsa(texto, chavePrivada)`\n\nAssina digitalmente um texto usando uma chave privada RSA.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar par = criptografia.gerarParChavesRsa(2048)\nvar texto = \"Documento importante\"\nvar assinatura = criptografia.assinarRsa(texto, par.chavePrivada)\nescreva(assinatura) // Assinatura em Base64\n```\n"
+                },
+                "verificarAssinaturaRsa": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "assinatura",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "chavePublica",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico",
+                    "documentacao": "# `criptografia.verificarAssinaturaRsa(texto, assinatura, chavePublica)`\n\nVerifica uma assinatura digital usando uma chave pública RSA.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar par = criptografia.gerarParChavesRsa(2048)\nvar texto = \"Documento importante\"\nvar assinatura = criptografia.assinarRsa(texto, par.chavePrivada)\nvar valida = criptografia.verificarAssinaturaRsa(texto, assinatura, par.chavePublica)\nescreva(valida) // verdadeiro\n```\n"
+                },
+                "derivarChavePbkdf2": {
+                    "argumentos": [
+                        {
+                            "nome": "senha",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "sal",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "iteracoes",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "tamanhoChave",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.derivarChavePbkdf2(senha, sal, iteracoes?, tamanhoChave?)`\n\nDeriva uma chave a partir de uma senha usando PBKDF2 (Password-Based Key Derivation Function 2, ou Função de Derivação de Chave Baseada em Senha versão 2).\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar senha = \"minha_senha\"\nvar sal = criptografia.gerarSalt()\nvar chave = criptografia.derivarChavePbkdf2(senha, sal)\nescreva(chave) // Chave derivada em hexadecimal\n```\n"
+                },
+                "gerarSalt": {
+                    "argumentos": [
+                        {
+                            "nome": "tamanho",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.gerarSalt(tamanho?)`\n\nGera um salt (valor aleatório) para uso em derivação de chaves.\n\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar salt = criptografia.gerarSalt()\nescreva(salt) // Salt aleatório em hexadecimal\nvar saltCustomizado = criptografia.gerarSalt(32)\nescreva(saltCustomizado) // Salt de 32 bytes em hexadecimal\n```\n"
+                },
+                "cifrarXor": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "chave",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.cifrarXor(texto, chave)`\n\nCifra um texto usando operação XOR bit a bit.\n⚠️ ATENÇÃO: Apenas para fins educacionais! NÃO é segura para dados sensíveis.\n\n## Exemplo de Código\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar texto = \"Mensagem secreta\"\nvar chave = \"minhaChave\"\nvar cifrado = criptografia.cifrarXor(texto, chave)\nescreva(cifrado) // Retorna em hexadecimal\nvar original = criptografia.decifrarXor(cifrado, chave)\nescreva(original) // \"Mensagem secreta\"\n```\n"
+                },
+                "decifrarXor": {
+                    "argumentos": [
+                        {
+                            "nome": "textoHex",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "chave",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.decifrarXor(textoHex, chave)`\n\nDecifra um texto que foi cifrado com XOR.\nComo XOR é uma operação simétrica, usar a mesma chave reverte a cifragem.\n\n## Exemplo de Código\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar cifrado = \"2e0b1c...\" // Resultado de cifrarXor\nvar chave = \"minhaChave\"\nvar original = criptografia.decifrarXor(cifrado, chave)\nescreva(original)\n```\n"
+                },
+                "rot13": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.rot13(texto)`\n\nAplica a cifra ROT13 que desloca cada letra em 13 posições no alfabeto.\n⚠️ ATENÇÃO: Apenas para fins educacionais! Muito fácil de quebrar.\nComo ROT13 desloca 13 posições em um alfabeto de 26 letras, aplicar duas vezes retorna o texto original.\n\n## Exemplo de Código\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar texto = \"Hello World\"\nvar cifrado = criptografia.rot13(texto)\nescreva(cifrado) // \"Uryyb Jbeyq\"\n// Aplicar novamente para decifrar\nvar original = criptografia.rot13(cifrado)\nescreva(original) // \"Hello World\"\n```\n"
+                },
+                "rotN": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.rotN(texto, deslocamento)`\n\nCifra de César - desloca letras por N posições no alfabeto.\n⚠️ ATENÇÃO: Apenas para fins educacionais!\nGeneralização do ROT13 que permite escolher o deslocamento.\n\n## Exemplo de Código\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar texto = \"ABC\"\nvar cifrado = criptografia.rotN(texto, 3)\nescreva(cifrado) // \"DEF\"\n// Decifrar com deslocamento negativo\nvar original = criptografia.rotN(cifrado, -3)\nescreva(original) // \"ABC\"\n```\n"
+                },
+                "decifrarRotN": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.decifrarRotN(texto, deslocamento)`\n\nDecifra um texto cifrado com ROT-N (Cifra de César).\nAplica o deslocamento inverso para recuperar o texto original.\n\n## Exemplo de Código\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar cifrado = \"Khoor\" // \"Hello\" com ROT-3\nvar original = criptografia.decifrarRotN(cifrado, 3)\nescreva(original) // \"Hello\"\n```\n"
+                },
+                "criptografarEmMeninoDoAcre": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.criptografarEmMeninoDoAcre(texto)`\n\nCriptografa texto latino (a–z, A–Z) em símbolos do tema escolhido (rúnico ou alquímico).\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar texto = \"Busquem conhecimento\"\nvar cifrado = criptografia.criptografarEmMeninoDoAcre(texto, {\"tema\": \"alquimico\"})\nescreva(cifrado) // Texto criptografado em símbolos\n```\n"
+                },
+                "descriptografarDeMeninoDoAcre": {
+                    "argumentos": [
+                        {
+                            "nome": "textoCifrado",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "dicionário"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `criptografia.descriptografarDeMeninoDoAcre(textoCifrado)`\n\nDescriptografa texto cifrado em símbolos do tema escolhido (rúnico ou alquímico) de volta para texto latino.\n\n ## Exemplo de Código\n\n\n```delegua\nvar criptografia = importar(\"criptografia\")\nvar cifrado = \"⚛️🔺...\" // Texto cifrado em símbolos\nvar original = criptografia.descriptografarDeMeninoDoAcre(cifrado, {\"tema\": \"alquimico\"})\nescreva(original) // \"Busquem conhecimento\"\n```\n"
+                }
+            }
+        },
+        "csv": {
+            "membros": {
+                "textoParaObjetoCsv": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "qualquer"
+                        }
+                    ],
+                    "tipoRetorno": "qualquer",
+                    "documentacao": "# `csv.textoParaObjetoCsv(texto, opcoes?)`\n\nConverte um texto CSV em uma tabela (vetor de vetores) ou uma lista de registros (vetor de dicionários).\n\n## Parâmetros\n\n- `texto`: O texto CSV a ser analisado.\n- `opcoes` (opcional): Dicionário com opções de análise.\n  - `delimitador`: Caractere delimitador (padrão: `,`).\n  - `aspas`: Caractere de aspas (padrão: `\"`).\n  - `quebraLinha`: Caractere de quebra de linha (padrão: `\\n`).\n  - `cabecalho`: Se `verdadeiro`, retorna vetor de dicionários (padrão: `falso`).\n  - `ignorarLinhasVazias`: Se `verdadeiro`, ignora linhas vazias (padrão: `verdadeiro`).\n\n## Retorno\n\nRetorna um vetor de vetores (tabela) ou um vetor de dicionários (se `cabecalho` for `verdadeiro`).\n\n## Exemplo de Código\n\n```delegua\nimportar tudo como csv de 'csv'\n\nvar texto = \"nome,idade\\nAna,30\\nBeto,25\"\n\n// Como tabela (vetor de vetores)\nvar tabela = csv.textoParaObjetoCsv(texto)\nescreva(tabela) // [['nome', 'idade'], ['Ana', '30'], ['Beto', '25']]\n\n// Como lista de registros (vetor de dicionários)\nvar registros = csv.textoParaObjetoCsv(texto, { 'cabecalho': verdadeiro })\nescreva(registros) // [{'nome': 'Ana', 'idade': '30'}, {'nome': 'Beto', 'idade': '25'}]\n```"
+                },
+                "objetoCsvParaTexto": {
+                    "argumentos": [
+                        {
+                            "nome": "linhas",
+                            "tipo": "qualquer"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "qualquer"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `csv.objetoCsvParaTexto(linhas, opcoes?)`\n\nConverte uma tabela (vetor de vetores) em um texto CSV.\n\n## Parâmetros\n\n- `linhas`: A tabela (vetor de vetores) a ser convertida.\n- `opcoes` (opcional): Dicionário com opções de serialização.\n  - `delimitador`: Caractere delimitador (padrão: `,`).\n  - `aspas`: Caractere de aspas (padrão: `\"`).\n  - `quebraLinha`: Caractere de quebra de linha (padrão: `\\n`).\n\n## Retorno\n\nRetorna o texto CSV resultante.\n\n## Exemplo de Código\n\n```delegua\nimportar tudo como csv de 'csv'\n\nvar linhas = [\n    ['nome', 'idade'],\n    ['Ana', '30'],\n    ['Beto', '25']\n]\n\nvar texto = csv.objetoCsvParaTexto(linhas)\nescreva(texto)\n// nome,idade\n// Ana,30\n// Beto,25\n```"
+                },
+                "vetorDicionariosParaCsv": {
+                    "argumentos": [
+                        {
+                            "nome": "registros",
+                            "tipo": "qualquer"
+                        },
+                        {
+                            "nome": "colunas",
+                            "tipo": "qualquer"
+                        },
+                        {
+                            "nome": "opcoes",
+                            "tipo": "qualquer"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "# `csv.vetorDicionariosParaCsv(registros, colunas?, opcoes?)`\n\nConverte um vetor de dicionários em um texto CSV. Gera automaticamente o cabeçalho com os nomes das colunas.\n\n## Parâmetros\n\n- `registros`: O vetor de dicionários a ser convertido.\n- `colunas` (opcional): Vetor com os nomes das colunas a incluir e sua ordem. Se não informado, usa as chaves do primeiro registro.\n- `opcoes` (opcional): Dicionário com opções de serialização.\n  - `delimitador`: Caractere delimitador (padrão: `,`).\n  - `aspas`: Caractere de aspas (padrão: `\"`).\n  - `quebraLinha`: Caractere de quebra de linha (padrão: `\\n`).\n\n## Retorno\n\nRetorna o texto CSV resultante, incluindo a linha de cabeçalho.\n\n## Exemplo de Código\n\n```delegua\nimportar tudo como csv de 'csv'\n\nvar registros = [\n    { 'nome': 'Ana', 'idade': 28, 'cidade': 'Rio de Janeiro' },\n    { 'nome': 'Bruno', 'idade': 34, 'cidade': 'São Paulo' },\n    { 'nome': 'Carla', 'idade': 23, 'cidade': 'Belo Horizonte' }\n]\n\n// Usando todas as colunas\nvar texto = csv.vetorDicionariosParaCsv(registros)\nescreva(texto)\n// nome,idade,cidade\n// Ana,28,Rio de Janeiro\n// Bruno,34,São Paulo\n// Carla,23,Belo Horizonte\n\n// Selecionando colunas específicas\nvar texto2 = csv.vetorDicionariosParaCsv(registros, ['cidade', 'nome'])\nescreva(texto2)\n// cidade,nome\n// Rio de Janeiro,Ana\n// São Paulo,Bruno\n// Belo Horizonte,Carla\n```"
+                }
+            }
+        },
+        "entidades": {
+            "membros": {},
+            "classes": {
+                "Configuracoes": {
+                    "propriedades": {
+                        "caminho": {
+                            "tipo": "texto"
+                        },
+                        "porta": {
+                            "tipo": "número"
+                        },
+                        "host": {
+                            "tipo": "texto"
+                        },
+                        "usuario": {
+                            "tipo": "texto"
+                        },
+                        "senha": {
+                            "tipo": "texto"
+                        },
+                        "banco": {
+                            "tipo": "texto"
+                        },
+                        "tecnologia": {
+                            "tipo": "texto"
+                        }
+                    },
+                    "metodos": {
+                        "aplicar": {
+                            "argumentos": [],
+                            "tipoRetorno": "vazio"
+                        }
+                    }
+                },
+                "Contexto": {
+                    "metodos": {
+                        "colecao": {
+                            "argumentos": [
+                                {
+                                    "nome": "tipoModelo",
+                                    "tipo": "qualquer"
+                                }
+                            ],
+                            "tipoRetorno": "Colecao"
+                        },
+                        "iniciar": {
+                            "argumentos": [
+                                {
+                                    "nome": "caminho",
+                                    "tipo": "texto"
+                                }
+                            ],
+                            "tipoRetorno": "vazio"
+                        },
+                        "fechar": {
+                            "argumentos": [],
+                            "tipoRetorno": "vazio"
+                        },
+                        "registrarColecao": {
+                            "argumentos": [
+                                {
+                                    "nome": "entidade",
+                                    "tipo": "qualquer"
+                                }
+                            ],
+                            "tipoRetorno": "qualquer"
+                        },
+                        "salvarMudancas": {
+                            "argumentos": [],
+                            "tipoRetorno": "vazio"
+                        },
+                        "iniciarTransacao": {
+                            "argumentos": [],
+                            "tipoRetorno": "qualquer"
+                        },
+                        "confirmarTransacao": {
+                            "argumentos": [],
+                            "tipoRetorno": "vazio"
+                        },
+                        "reverterTransacao": {
+                            "argumentos": [],
+                            "tipoRetorno": "vazio"
+                        }
+                    }
+                },
+                "Colecao": {
+                    "metodos": {
+                        "todos": {
+                            "argumentos": [],
+                            "tipoRetorno": "qualquer"
+                        },
+                        "buscarTodos": {
+                            "argumentos": [],
+                            "tipoRetorno": "qualquer"
+                        },
+                        "buscarPorId": {
+                            "argumentos": [
+                                {
+                                    "nome": "valorId",
+                                    "tipo": "qualquer"
+                                }
+                            ],
+                            "tipoRetorno": "qualquer"
+                        },
+                        "obterPorId": {
+                            "argumentos": [
+                                {
+                                    "nome": "valorId",
+                                    "tipo": "qualquer"
+                                }
+                            ],
+                            "tipoRetorno": "qualquer"
+                        },
+                        "salvar": {
+                            "argumentos": [
+                                {
+                                    "nome": "registro",
+                                    "tipo": "qualquer"
+                                }
+                            ],
+                            "tipoRetorno": "qualquer"
+                        },
+                        "modificar": {
+                            "argumentos": [
+                                {
+                                    "nome": "registro",
+                                    "tipo": "qualquer"
+                                }
+                            ],
+                            "tipoRetorno": "qualquer"
+                        },
+                        "remover": {
+                            "argumentos": [
+                                {
+                                    "nome": "registro",
+                                    "tipo": "qualquer"
+                                }
+                            ],
+                            "tipoRetorno": "qualquer"
+                        },
+                        "inserir": {
+                            "argumentos": [
+                                {
+                                    "nome": "registro",
+                                    "tipo": "qualquer"
+                                }
+                            ],
+                            "tipoRetorno": "qualquer"
+                        },
+                        "inserirVarios": {
+                            "argumentos": [
+                                {
+                                    "nome": "registros",
+                                    "tipo": "qualquer"
+                                }
+                            ],
+                            "tipoRetorno": "qualquer"
+                        },
+                        "consulta": {
+                            "argumentos": [],
+                            "tipoRetorno": "qualquer"
+                        }
+                    }
+                }
+            }
+        },
+        "estatistica": {
+            "membros": {
+                "max": {
+                    "argumentos": [
+                        {
+                            "nome": "vetor",
+                            "tipo": "vetor"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "min": {
+                    "argumentos": [
+                        {
+                            "nome": "vetor",
+                            "tipo": "vetor"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "media": {
+                    "argumentos": [
+                        {
+                            "nome": "vetor",
+                            "tipo": "vetor"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "ve": {
+                    "argumentos": [
+                        {
+                            "nome": "vetor",
+                            "tipo": "vetor"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "covar": {
+                    "argumentos": [
+                        {
+                            "nome": "vetor1",
+                            "tipo": "vetor"
+                        },
+                        {
+                            "nome": "vetor2",
+                            "tipo": "vetor"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "mediana": {
+                    "argumentos": [
+                        {
+                            "nome": "vetor",
+                            "tipo": "vetor"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "moda": {
+                    "argumentos": [
+                        {
+                            "nome": "vetor",
+                            "tipo": "vetor"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                }
+            }
+        },
+        "fisica": {
+            "membros": {
+                "velocidadeMedia": {
+                    "argumentos": [
+                        {
+                            "nome": "intervaloDeslocamento",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "intervaloTempo",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "deltaS": {
+                    "argumentos": [
+                        {
+                            "nome": "s0",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "s",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "deltaT": {
+                    "argumentos": [
+                        {
+                            "nome": "t0",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "t",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "aceleracao": {
+                    "argumentos": [
+                        {
+                            "nome": "velocidadeFinal",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "velocidadeInicial",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "tempoFinal",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "tempoInicial",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "mrufh": {
+                    "argumentos": [
+                        {
+                            "nome": "s0",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "v",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "t",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "mruv": {
+                    "argumentos": [
+                        {
+                            "nome": "s0",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "s",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "a",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                }
+            }
+        },
+        "imagens": {
+            "membros": {
+                "abrirPPM": {
+                    "argumentos": [
+                        {
+                            "nome": "caminhoArquivo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "ImagemPPM"
+                },
+                "abrirPGM": {
+                    "argumentos": [
+                        {
+                            "nome": "caminhoArquivo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "ImagemPGM"
+                },
+                "abrirPBM": {
+                    "argumentos": [
+                        {
+                            "nome": "caminhoArquivo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "ImagemPBM"
+                }
+            },
+            "classes": {
+                "ImagemPPM": {
+                    "propriedades": {
+                        "largura": {
+                            "tipo": "número"
+                        },
+                        "altura": {
+                            "tipo": "número"
+                        },
+                        "pixelsMaximos": {
+                            "tipo": "número"
+                        },
+                        "pixels": {
+                            "tipo": "vetor"
+                        },
+                        "pixelsRGB": {
+                            "tipo": "vetor"
+                        }
+                    },
+                    "metodos": {
+                        "obterPixel": {
+                            "argumentos": [
+                                {
+                                    "nome": "x",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "y",
+                                    "tipo": "número"
+                                }
+                            ],
+                            "tipoRetorno": "número"
+                        },
+                        "definirPixel": {
+                            "argumentos": [
+                                {
+                                    "nome": "x",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "y",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "valor",
+                                    "tipo": "número"
+                                }
+                            ],
+                            "tipoRetorno": "vazio"
+                        },
+                        "exportarTexto": {
+                            "argumentos": [],
+                            "tipoRetorno": "texto"
+                        },
+                        "exportarBinario": {
+                            "argumentos": [],
+                            "tipoRetorno": "objeto"
+                        },
+                        "paraTexto": {
+                            "argumentos": [],
+                            "tipoRetorno": "texto"
+                        },
+                        "obterPixelRGB": {
+                            "argumentos": [
+                                {
+                                    "nome": "x",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "y",
+                                    "tipo": "número"
+                                }
+                            ],
+                            "tipoRetorno": "dicionário"
+                        },
+                        "definirPixelRGB": {
+                            "argumentos": [
+                                {
+                                    "nome": "x",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "y",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "r",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "g",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "b",
+                                    "tipo": "número"
+                                }
+                            ],
+                            "tipoRetorno": "vazio"
+                        }
+                    }
+                },
+                "ImagemPGM": {
+                    "propriedades": {
+                        "largura": {
+                            "tipo": "número"
+                        },
+                        "altura": {
+                            "tipo": "número"
+                        },
+                        "pixelsMaximos": {
+                            "tipo": "número"
+                        },
+                        "pixels": {
+                            "tipo": "vetor"
+                        }
+                    },
+                    "metodos": {
+                        "obterPixel": {
+                            "argumentos": [
+                                {
+                                    "nome": "x",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "y",
+                                    "tipo": "número"
+                                }
+                            ],
+                            "tipoRetorno": "número"
+                        },
+                        "definirPixel": {
+                            "argumentos": [
+                                {
+                                    "nome": "x",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "y",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "valor",
+                                    "tipo": "número"
+                                }
+                            ],
+                            "tipoRetorno": "vazio"
+                        },
+                        "exportarTexto": {
+                            "argumentos": [],
+                            "tipoRetorno": "texto"
+                        },
+                        "exportarBinario": {
+                            "argumentos": [],
+                            "tipoRetorno": "objeto"
+                        },
+                        "paraTexto": {
+                            "argumentos": [],
+                            "tipoRetorno": "texto"
+                        }
+                    }
+                },
+                "ImagemPBM": {
+                    "propriedades": {
+                        "largura": {
+                            "tipo": "número"
+                        },
+                        "altura": {
+                            "tipo": "número"
+                        },
+                        "pixels": {
+                            "tipo": "vetor"
+                        }
+                    },
+                    "metodos": {
+                        "obterPixel": {
+                            "argumentos": [
+                                {
+                                    "nome": "x",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "y",
+                                    "tipo": "número"
+                                }
+                            ],
+                            "tipoRetorno": "número"
+                        },
+                        "definirPixel": {
+                            "argumentos": [
+                                {
+                                    "nome": "x",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "y",
+                                    "tipo": "número"
+                                },
+                                {
+                                    "nome": "valor",
+                                    "tipo": "número"
+                                }
+                            ],
+                            "tipoRetorno": "vazio"
+                        },
+                        "exportarTexto": {
+                            "argumentos": [],
+                            "tipoRetorno": "texto"
+                        },
+                        "exportarBinario": {
+                            "argumentos": [],
+                            "tipoRetorno": "objeto"
+                        },
+                        "paraTexto": {
+                            "argumentos": [],
+                            "tipoRetorno": "texto"
+                        }
+                    }
+                }
+            }
+        },
+        "json": {
+            "membros": {
+                "importarArquivoJson": {
+                    "argumentos": [
+                        {
+                            "nome": "caminhoArquivo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "dicionário"
+                },
+                "exportarObjetoParaArquivoJson": {
+                    "argumentos": [
+                        {
+                            "nome": "conteudoJson",
+                            "tipo": "dicionário"
+                        },
+                        {
+                            "nome": "caminhoArquivo",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "vazio"
+                },
+                "textoParaJson": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "dicionário"
+                },
+                "objetoParaTextoJson": {
+                    "argumentos": [
+                        {
+                            "nome": "objeto",
+                            "tipo": "qualquer"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                }
+            }
+        },
+        "matematica": {
+            "membros": {
+                "somaElementosMatriz": {
+                    "argumentos": [
+                        {
+                            "nome": "matriz",
+                            "tipo": "vetor"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "gerarPontosAbscissa": {
+                    "argumentos": [
+                        {
+                            "nome": "distancia",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "valorPontoCentral",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "numeroPontos",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "limite": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "min",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "max",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "jurosSimples": {
+                    "argumentos": [
+                        {
+                            "nome": "capital",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "taxaDeJuros",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "tempo",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "jurosCompostos": {
+                    "argumentos": [
+                        {
+                            "nome": "capital",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "taxaDeJuros",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "tempo",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "aleatorio": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "exp": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "logaritmo": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "potencia": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "expoente",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "raizQuadrada": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "raizCubica": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "logaritmoBase2": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "logaritmoBase10": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "fatorial": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "fun1": {
+                    "argumentos": [
+                        {
+                            "nome": "a",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "b",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "fun1R": {
+                    "argumentos": [
+                        {
+                            "nome": "a",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "b",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "fun2": {
+                    "argumentos": [
+                        {
+                            "nome": "a",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "b",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "c",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "fun2R": {
+                    "argumentos": [
+                        {
+                            "nome": "a",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "b",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "c",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "xVertice": {
+                    "argumentos": [
+                        {
+                            "nome": "a",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "b",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "c",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "yVertice": {
+                    "argumentos": [
+                        {
+                            "nome": "a",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "b",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "c",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "linspace": {
+                    "argumentos": [
+                        {
+                            "nome": "valorInicial",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "valorDeParada",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "cardinalidade",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "areaCirculo": {
+                    "argumentos": [
+                        {
+                            "nome": "raio",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "areaQuadrado": {
+                    "argumentos": [
+                        {
+                            "nome": "lado",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "areaRetangulo": {
+                    "argumentos": [
+                        {
+                            "nome": "ladoX",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "ladoY",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "areaLosango": {
+                    "argumentos": [
+                        {
+                            "nome": "diagonalMaior",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "diagonalMenor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "areaTrapezio": {
+                    "argumentos": [
+                        {
+                            "nome": "baseMaior",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "baseMenor",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "altura",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "areaTriangulo": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "altura",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "distanciaDoisPontos": {
+                    "argumentos": [
+                        {
+                            "nome": "x1",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "x2",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "y1",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "y2",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "pontoMedio": {
+                    "argumentos": [
+                        {
+                            "nome": "x1",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "x2",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "y1",
+                            "tipo": "número"
+                        },
+                        {
+                            "nome": "y2",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "aprox": {
+                    "argumentos": [
+                        {
+                            "nome": "x",
+                            "tipo": "qualquer"
+                        },
+                        {
+                            "nome": "casasDecimais",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "qualquer"
+                },
+                "arredondarParaBaixo": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "pontosAleatorios": {
+                    "argumentos": [
+                        {
+                            "nome": "numeroPontos",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "vetor"
+                },
+                "arredondar": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "arredondarParaCima": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "absoluto": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "sinal": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "ehPar": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "ehImpar": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "lógico"
+                },
+                "pi": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "graus": {
+                    "argumentos": [
+                        {
+                            "nome": "angulo",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "radiano": {
+                    "argumentos": [
+                        {
+                            "nome": "angulo",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "seno": {
+                    "argumentos": [
+                        {
+                            "nome": "angulo",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "cosseno": {
+                    "argumentos": [
+                        {
+                            "nome": "angulo",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "tangente": {
+                    "argumentos": [
+                        {
+                            "nome": "angulo",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "arcoCosseno": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "arcoSeno": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "arcoTangente": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "senoHiperbolico": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "cossenoHiperbolico": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "tangenteHiperbolica": {
+                    "argumentos": [
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "comprimentoVetor": {
+                    "argumentos": [
+                        {
+                            "nome": "vetor",
+                            "tipo": "vetor"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "numeroOcorrencias": {
+                    "argumentos": [
+                        {
+                            "nome": "vetor",
+                            "tipo": "vetor"
+                        },
+                        {
+                            "nome": "valor",
+                            "tipo": "qualquer"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "somatorio": {
+                    "argumentos": [
+                        {
+                            "nome": "vetor",
+                            "tipo": "vetor"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                },
+                "produto": {
+                    "argumentos": [
+                        {
+                            "nome": "vetor",
+                            "tipo": "vetor"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                }
+            }
+        },
+        "memoria": {
+            "documentacao": "Memória bruta para chamadas a bibliotecas nativas (parâmetros de saída, áreas de memória, campos de estruturas C). Deslocamentos em bytes.\n\n```delegua\nvar memoria = importar(\"memoria\")\nvar saida = memoria.alocar(memoria.tamanhoPonteiro())\nGit.abrirRepositorio(saida, \".\")\nvar repositorio = memoria.lerPonteiro(saida, 0)\nmemoria.liberar(saida)\n```",
+            "membros": {
+                "alocar": {
+                    "argumentos": [
+                        {
+                            "nome": "bytes",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "ponteiro",
+                    "documentacao": "Bloco de `bytes` bytes zerados, ou `nulo` se `bytes` ≤ 0 ou faltar memória."
+                },
+                "liberar": {
+                    "argumentos": [
+                        {
+                            "nome": "ponteiro",
+                            "tipo": "ponteiro"
+                        }
+                    ],
+                    "tipoRetorno": "vazio",
+                    "documentacao": "Libera um bloco obtido com `alocar`."
+                },
+                "tamanhoPonteiro": {
+                    "argumentos": [],
+                    "tipoRetorno": "inteiro",
+                    "documentacao": "Tamanho de um ponteiro, em bytes."
+                },
+                "deslocar": {
+                    "argumentos": [
+                        {
+                            "nome": "ponteiro",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "bytes",
+                            "tipo": "longo"
+                        }
+                    ],
+                    "tipoRetorno": "ponteiro",
+                    "documentacao": "Ponteiro avançado em `bytes` bytes."
+                },
+                "copiar": {
+                    "argumentos": [
+                        {
+                            "nome": "destino",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "origem",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "bytes",
+                            "tipo": "longo"
+                        }
+                    ],
+                    "tipoRetorno": "vazio",
+                    "documentacao": "Copia `bytes` bytes de `origem` para `destino` (as áreas podem se sobrepor)."
+                },
+                "lerPonteiro": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "longo"
+                        }
+                    ],
+                    "tipoRetorno": "ponteiro",
+                    "documentacao": "Ponteiro guardado em `base` + `deslocamento`."
+                },
+                "lerInteiro": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "longo"
+                        }
+                    ],
+                    "tipoRetorno": "inteiro",
+                    "documentacao": "Inteiro de 32 bits guardado em `base` + `deslocamento`."
+                },
+                "lerLongo": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "longo"
+                        }
+                    ],
+                    "tipoRetorno": "longo",
+                    "documentacao": "Inteiro de 64 bits guardado em `base` + `deslocamento`."
+                },
+                "lerNumero": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "longo"
+                        }
+                    ],
+                    "tipoRetorno": "número",
+                    "documentacao": "Número de ponto flutuante (64 bits) guardado em `base` + `deslocamento`."
+                },
+                "lerByte": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "longo"
+                        }
+                    ],
+                    "tipoRetorno": "inteiro",
+                    "documentacao": "Byte (0 a 255) guardado em `base` + `deslocamento`."
+                },
+                "lerTexto": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "longo"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Cópia do texto apontado pelo ponteiro guardado em `base` + `deslocamento` (`nulo` se o ponteiro for nulo)."
+                },
+                "escreverPonteiro": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "longo"
+                        },
+                        {
+                            "nome": "valor",
+                            "tipo": "ponteiro"
+                        }
+                    ],
+                    "tipoRetorno": "vazio",
+                    "documentacao": "Guarda o ponteiro `valor` em `base` + `deslocamento`."
+                },
+                "escreverInteiro": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "longo"
+                        },
+                        {
+                            "nome": "valor",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "vazio",
+                    "documentacao": "Guarda o inteiro de 32 bits `valor` em `base` + `deslocamento`."
+                },
+                "escreverLongo": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "longo"
+                        },
+                        {
+                            "nome": "valor",
+                            "tipo": "longo"
+                        }
+                    ],
+                    "tipoRetorno": "vazio",
+                    "documentacao": "Guarda o inteiro de 64 bits `valor` em `base` + `deslocamento`."
+                },
+                "escreverNumero": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "longo"
+                        },
+                        {
+                            "nome": "valor",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "vazio",
+                    "documentacao": "Guarda o número de ponto flutuante (64 bits) `valor` em `base` + `deslocamento`."
+                },
+                "escreverByte": {
+                    "argumentos": [
+                        {
+                            "nome": "base",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "deslocamento",
+                            "tipo": "longo"
+                        },
+                        {
+                            "nome": "valor",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "vazio",
+                    "documentacao": "Guarda o byte `valor` em `base` + `deslocamento`."
+                },
+                "textoDe": {
+                    "argumentos": [
+                        {
+                            "nome": "ponteiro",
+                            "tipo": "ponteiro"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Cópia dos caracteres em `ponteiro` até o caractere nulo (`nulo` se o ponteiro for nulo)."
+                },
+                "textoDeTamanho": {
+                    "argumentos": [
+                        {
+                            "nome": "ponteiro",
+                            "tipo": "ponteiro"
+                        },
+                        {
+                            "nome": "bytes",
+                            "tipo": "longo"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Cópia de exatamente `bytes` bytes em `ponteiro`, como texto."
+                }
+            }
+        },
+        "processo": {
+            "documentacao": "Informações e controle do processo atual e execução de programas.\n\n```delegua\nvar processo = importar(\"processo\")\nescreva(processo.sistemaOperacional())\nvar saida = processo.executarCapturando(\"git\", [\"rev-parse\", \"HEAD\"], \"\")\nse processo.ultimoCodigoSaida() != 0 {\n    processo.escreverErro(\"falhou\")\n    processo.sair(1)\n}\n```",
+            "membros": {
+                "sair": {
+                    "argumentos": [
+                        {
+                            "nome": "codigo",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "vazio",
+                    "documentacao": "Encerra o programa com o código de saída informado (descarrega a saída padrão e a de erro antes)."
+                },
+                "escreverErro": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "vazio",
+                    "documentacao": "Escreve o texto na saída de erro, seguido de quebra de linha."
+                },
+                "escreverSemQuebra": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "vazio",
+                    "documentacao": "Escreve o texto na saída padrão, sem quebra de linha, e a descarrega."
+                },
+                "ehTerminal": {
+                    "argumentos": [
+                        {
+                            "nome": "descritor",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "lógico",
+                    "documentacao": "Se o descritor (0: entrada, 1: saída, 2: erro) é um terminal que interpreta sequências ANSI (cores, retorno de carro, apagar linha). No Windows, ativa o processamento dessas sequências no console."
+                },
+                "sistemaOperacional": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Sistema operacional para o qual o programa foi compilado: \"windows\", \"darwin\", \"linux\", \"freebsd\", \"wasm\" ou \"desconhecido\"."
+                },
+                "arquitetura": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Arquitetura para a qual o programa foi compilado: \"amd64\", \"arm64\", \"386\", \"arm\", \"riscv64\", \"wasm32\" ou \"desconhecida\"."
+                },
+                "variavelAmbiente": {
+                    "argumentos": [
+                        {
+                            "nome": "nome",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Valor da variável de ambiente, ou `nulo` se não estiver definida."
+                },
+                "definirVariavelAmbiente": {
+                    "argumentos": [
+                        {
+                            "nome": "nome",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "valor",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico",
+                    "documentacao": "Define a variável de ambiente para este processo e seus filhos."
+                },
+                "executar": {
+                    "argumentos": [
+                        {
+                            "nome": "programa",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "argumentos",
+                            "tipo": "texto[]"
+                        },
+                        {
+                            "nome": "diretorio",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "inteiro",
+                    "documentacao": "Executa `programa` com `argumentos` (pode ser `nulo`) no `diretorio` (`nulo` ou \"\": diretório atual), herdando entrada, saída e erro. Não passa por um interpretador de comandos: os argumentos chegam ao programa exatamente como informados. Retorna o código de saída, ou -1 se o programa não pôde ser iniciado."
+                },
+                "executarCapturando": {
+                    "argumentos": [
+                        {
+                            "nome": "programa",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "argumentos",
+                            "tipo": "texto[]"
+                        },
+                        {
+                            "nome": "diretorio",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Como `executar`, mas captura e retorna a saída padrão do programa. O código de saída fica disponível em `ultimoCodigoSaida()`."
+                },
+                "ultimoCodigoSaida": {
+                    "argumentos": [],
+                    "tipoRetorno": "inteiro",
+                    "documentacao": "Código de saída da última chamada a `executarCapturando`."
+                }
+            }
+        },
+        "rede": {
+            "documentacao": "Soquetes TCP (IPv4 e IPv6) com tempo limite, em milissegundos (negativo: sem limite). Soquetes são fechados automaticamente ao fim do seu ciclo de vida, ou antes, com `fechar`. `nulo` indica falha; o motivo fica em `ultimoErro()`.\n\n```delegua\nvar rede = importar(\"rede\")\nvar servidor = rede.escutar(\"127.0.0.1\", 0)\nvar conexao = rede.aceitar(servidor, 120000)\nvar requisicao = rede.lerAte(conexao, \"\\r\\n\\r\\n\", 65536, 5000)\nrede.escrever(conexao, \"HTTP/1.1 200 OK\\r\\nContent-Length: 2\\r\\nConnection: close\\r\\n\\r\\nok\")\nrede.fechar(conexao)\n```",
+            "membros": {
+                "escutar": {
+                    "argumentos": [
+                        {
+                            "nome": "endereco",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "porta",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "opaco:soquete",
+                    "documentacao": "Escuta conexões em `endereco`:`porta` (\"127.0.0.1\", \"::1\", \"0.0.0.0\", ...). Porta 0: o sistema escolhe."
+                },
+                "portaLocal": {
+                    "argumentos": [
+                        {
+                            "nome": "soquete",
+                            "tipo": "opaco:soquete"
+                        }
+                    ],
+                    "tipoRetorno": "inteiro",
+                    "documentacao": "Porta local do soquete (útil após escutar na porta 0), ou -1 em caso de erro."
+                },
+                "aceitar": {
+                    "argumentos": [
+                        {
+                            "nome": "servidor",
+                            "tipo": "opaco:soquete"
+                        },
+                        {
+                            "nome": "tempoLimiteMs",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "opaco:soquete",
+                    "documentacao": "Espera uma conexão no servidor. `nulo` se o tempo esgotar ou houver erro."
+                },
+                "conectar": {
+                    "argumentos": [
+                        {
+                            "nome": "host",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "porta",
+                            "tipo": "inteiro"
+                        },
+                        {
+                            "nome": "tempoLimiteMs",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "opaco:soquete",
+                    "documentacao": "Conecta a `host`:`porta`. `nulo` se o tempo esgotar ou houver erro."
+                },
+                "ler": {
+                    "argumentos": [
+                        {
+                            "nome": "conexao",
+                            "tipo": "opaco:soquete"
+                        },
+                        {
+                            "nome": "maxBytes",
+                            "tipo": "inteiro"
+                        },
+                        {
+                            "nome": "tempoLimiteMs",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Lê até `maxBytes` bytes já disponíveis (espera por pelo menos um). Texto vazio quando a conexão foi fechada pelo outro lado; `nulo` se o tempo esgotar ou houver erro."
+                },
+                "lerAte": {
+                    "argumentos": [
+                        {
+                            "nome": "conexao",
+                            "tipo": "opaco:soquete"
+                        },
+                        {
+                            "nome": "delimitador",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "maxBytes",
+                            "tipo": "inteiro"
+                        },
+                        {
+                            "nome": "tempoLimiteMs",
+                            "tipo": "inteiro"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Lê até encontrar `delimitador` (incluído no resultado), a conexão fechar ou `maxBytes`. Bytes recebidos depois do delimitador ficam guardados para a próxima leitura. O tempo limite vale para a leitura inteira. `nulo` se o tempo esgotar ou houver erro."
+                },
+                "escrever": {
+                    "argumentos": [
+                        {
+                            "nome": "conexao",
+                            "tipo": "opaco:soquete"
+                        },
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico",
+                    "documentacao": "Envia todo o texto."
+                },
+                "escreverArquivo": {
+                    "argumentos": [
+                        {
+                            "nome": "conexao",
+                            "tipo": "opaco:soquete"
+                        },
+                        {
+                            "nome": "caminho",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "lógico",
+                    "documentacao": "Envia o conteúdo bruto (bytes) de um arquivo, sem conversão de texto."
+                },
+                "fechar": {
+                    "argumentos": [
+                        {
+                            "nome": "soquete",
+                            "tipo": "opaco:soquete"
+                        }
+                    ],
+                    "tipoRetorno": "vazio",
+                    "documentacao": "Fecha o soquete."
+                },
+                "ultimoErro": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Descrição do último erro de rede (ex.: \"tempo esgotado\")."
+                },
+                "codificarComponenteUrl": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Codificação percentual de um componente de URL (RFC 3986: mantém A-Z, a-z, 0-9, `-`, `_`, `.` e `~`)."
+                },
+                "decodificarComponenteUrl": {
+                    "argumentos": [
+                        {
+                            "nome": "texto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto",
+                    "documentacao": "Decodifica `%XX` e `+` (como espaço, ao estilo de formulários e consultas)."
+                }
+            }
+        },
+        "tempo": {
+            "membros": {
+                "agora": {
+                    "argumentos": [],
+                    "tipoRetorno": "ObjetoData"
+                },
+                "tempo": {
+                    "argumentos": [],
+                    "tipoRetorno": "ObjetoData"
+                },
+                "milissegundos": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "segundos": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "minutos": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "horas": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "dia": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "mes": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "ano": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "carimboDeTempoUnix": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "carimboDeTempoUnixMilissegundos": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "monotonicoMilissegundos": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "dormir": {
+                    "argumentos": [
+                        {
+                            "nome": "milissegundos",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "vazio"
+                },
+                "carimboDeTempoUnixParaData": {
+                    "argumentos": [
+                        {
+                            "nome": "carimboDeTempoUnix",
+                            "tipo": "número"
+                        }
+                    ],
+                    "tipoRetorno": "ObjetoData"
+                },
+                "diaDaSemana": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "nomeDiaDaSemana": {
+                    "argumentos": [],
+                    "tipoRetorno": "texto"
+                },
+                "semanaDoAno": {
+                    "argumentos": [],
+                    "tipoRetorno": "número"
+                },
+                "textoIso8601ParaData": {
+                    "argumentos": [
+                        {
+                            "nome": "dataIso8601ComoTexto",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "ObjetoData"
+                },
+                "textoParaData": {
+                    "argumentos": [
+                        {
+                            "nome": "dataComoTexto",
+                            "tipo": "texto"
+                        },
+                        {
+                            "nome": "formato",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "ObjetoData"
+                },
+                "formatarData": {
+                    "argumentos": [
+                        {
+                            "nome": "data",
+                            "tipo": "ObjetoData"
+                        },
+                        {
+                            "nome": "formato",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                },
+                "diferencaEmDias": {
+                    "argumentos": [
+                        {
+                            "nome": "data1",
+                            "tipo": "ObjetoData"
+                        },
+                        {
+                            "nome": "data2",
+                            "tipo": "ObjetoData"
+                        }
+                    ],
+                    "tipoRetorno": "número"
+                }
+            }
+        },
+        "yaml": {
+            "membros": {
+                "yamlParaDicionario": {
+                    "argumentos": [
+                        {
+                            "nome": "conteudoYaml",
+                            "tipo": "texto"
+                        }
+                    ],
+                    "tipoRetorno": "dicionário"
+                },
+                "objetoDeleguaParaYaml": {
+                    "argumentos": [
+                        {
+                            "nome": "objeto",
+                            "tipo": "qualquer"
+                        }
+                    ],
+                    "tipoRetorno": "texto"
+                }
+            }
+        }
+    }
+}
