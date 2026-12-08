@@ -1,6 +1,7 @@
 import { inferirDialetoPorExtensao, extensoesDialetos, principal } from '../fontes/execucao';
 import { Delegua } from '../fontes/delegua';
 import { AdaptadorDapDelegua } from '../fontes/depuracao';
+import { ErroImportacao } from '../fontes/excecoes';
 
 jest.mock('../fontes/delegua');
 jest.mock('../fontes/depuracao');
@@ -116,6 +117,26 @@ describe('principal', () => {
         process.argv = ['node', 'delegua', 'meu-arquivo.delegua'];
         await principal();
         expect(mockDelegua.executarCodigoPorArquivo).toHaveBeenCalled();
+    });
+
+    it('exibe apenas a mensagem de erro quando o arquivo não existe', async () => {
+        const codigoAnterior = process.exitCode;
+        const consoleError = jest.spyOn(console, 'error').mockImplementation();
+        process.argv = ['node', 'delegua', 'arquivo-inexistente.delegua'];
+        const mensagem = 'Não foi possível encontrar arquivo importado: arquivo-inexistente.delegua.';
+        mockDelegua.executarCodigoPorArquivo.mockRejectedValueOnce(
+            new ErroImportacao('arquivo-inexistente.delegua', mensagem)
+        );
+
+        try {
+            await principal();
+            expect(consoleError).toHaveBeenCalledTimes(1);
+            expect(consoleError).toHaveBeenCalledWith(mensagem);
+            expect(process.exitCode).toBe(1);
+        } finally {
+            process.exitCode = codigoAnterior;
+            consoleError.mockRestore();
+        }
     });
 
     it('sem argumentos inicia modo LAIR', async () => {
