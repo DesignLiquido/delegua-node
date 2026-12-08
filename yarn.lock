@@ -282,17 +282,17 @@
   dependencies:
     "@jridgewell/trace-mapping" "0.3.9"
 
-"@designliquido/birl@^0.6.21":
-  version "0.6.21"
-  resolved "https://registry.yarnpkg.com/@designliquido/birl/-/birl-0.6.21.tgz#a8d84c04f36ed5de265b1c98182d92b7c92d10dd"
-  integrity sha512-ReNQYvPa1DafL74Ue5ArmDOqu+3o94bpWX0jQ4vlmfHJeK0wtIo7QDAX65/fIcw3ieUNBOzB+UNWTpmwh72M3g==
+"@designliquido/birl@^0.6.22":
+  version "0.6.22"
+  resolved "https://registry.yarnpkg.com/@designliquido/birl/-/birl-0.6.22.tgz#f885338ccea2340e188798ceaae2064d53bf35a5"
+  integrity sha512-J4+JRlaOnGP5GXnFIriAYH6bG6gQfCWzRTfkFZe/oSrBSF5gcfLFGTtI9UAcvKhawmQwrBReF2exorsnMUOK1w==
   dependencies:
     lodash "^4.17.21"
 
-"@designliquido/delegua-arquivos@^0.2.1":
-  version "0.2.1"
-  resolved "https://registry.yarnpkg.com/@designliquido/delegua-arquivos/-/delegua-arquivos-0.2.1.tgz#d28e88b9b144d67e28a4bd3b9edeaaa056f52cf1"
-  integrity sha512-IS8oJ7yZfoXZW5GXGdDiPE1Ch1nd8M3a7LtFXcFscXprx9Dq8SF5w+zU8COJSEsY9yijvrbrNut1++OFkq2lxg==
+"@designliquido/delegua-arquivos@^0.3.0":
+  version "0.3.0"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua-arquivos/-/delegua-arquivos-0.3.0.tgz#324d2395804910349e7f085e798cc2c3e09ca187"
+  integrity sha512-fp4B2RxT+6pQo/ahlBMSfHCDF74mg1eCv1ZLcF3PCmLuVuMkmJl8wGVt1W8REVg2+nL4zHGUmYsBbz/TfuuPSw==
   dependencies:
     "@designliquido/delegua" "^1.28.7"
 
@@ -303,20 +303,20 @@
   dependencies:
     "@brazilian-utils/brazilian-utils" "^2.3.0"
 
-"@designliquido/delegua-criptografia@^0.3.4":
-  version "0.3.4"
-  resolved "https://registry.yarnpkg.com/@designliquido/delegua-criptografia/-/delegua-criptografia-0.3.4.tgz#d111c3506abdf4db8e5da9d6ed8036a05bd784b2"
-  integrity sha512-pSfRMHtn/Py/zF0LtTqpr3b4T1Js0pALsmHSKySe4SWyfFbKjm0cRmWdcNXB2yszZDmbEsnXDddYoGHZDXNrbw==
+"@designliquido/delegua-criptografia@^0.4.0":
+  version "0.4.0"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua-criptografia/-/delegua-criptografia-0.4.0.tgz#10969dfc631eccc64ea9948aa8b6fb327525c3af"
+  integrity sha512-+OZw/vmXwdytLn3p93zjoHgdcY4zp1N/BcmFu0HeqIEbE2dOHzlP+PWFPAb+RQdNn1vUkCdmkdfIditPHXwXBA==
 
 "@designliquido/delegua-csv@^0.0.2":
   version "0.0.2"
   resolved "https://registry.yarnpkg.com/@designliquido/delegua-csv/-/delegua-csv-0.0.2.tgz#40ffd4db445f12b56c90d4df87661b7b8470f146"
   integrity sha512-4ndNhqFwkIe7LtVQ0aYurqq6ejOHrMfNZeKCnjvxZAuDDT8j9swTXbHbC87Qbex1a9dMnK5IZdU9VxThOq0TrA==
 
-"@designliquido/delegua-csv@^0.0.3":
-  version "0.0.3"
-  resolved "https://registry.yarnpkg.com/@designliquido/delegua-csv/-/delegua-csv-0.0.3.tgz#0291b3636effbf5d3c3f27fde10f0702a89465aa"
-  integrity sha512-iWgxojKFxJY3JyuK+1NAqltMITJrlil4rKutvf8Xd7LWs4fGQBdFyCoxRZyw2MdGdeMQhSEk0Whh90E3ZUORAg==
+"@designliquido/delegua-csv@^0.1.0":
+  version "0.1.0"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua-csv/-/delegua-csv-0.1.0.tgz#9d060fbaf3bd210ace2d208a226cae741ddb8801"
+  integrity sha512-ixpwMzEOQSY6AjKe6OjHExaG4/P9A6wHX9/3yM8+vIjq/gLCExphzpmURKHHrPgcsb9nZorlCae9SPauX+VFWA==
 
 "@designliquido/delegua-dados@^0.0.1":
   version "0.0.1"
@@ -364,25 +364,25 @@
   resolved "https://registry.yarnpkg.com/@designliquido/delegua-interface-grafica/-/delegua-interface-grafica-0.1.0.tgz#c52b3b1f31b049fcb4fabc0a8a24c6b33c27ac74"
   integrity sha512-AFtLTjLv/Ts4yT6YO5L/1pbgryw7Bnkg9psyJyU/cyd5qTpQK/paP4W3GIU/2wycY7Hn8EXJwux8vDssf1O8dg==
 
-"@designliquido/delegua-json@^0.3.1":
-  version "0.3.1"
-  resolved "https://registry.yarnpkg.com/@designliquido/delegua-json/-/delegua-json-0.3.1.tgz#f2bb496097862e00040d5ef17811e793eb6025af"
-  integrity sha512-ULXkyBCNWdZjWV3shNeIfiRKdduYJoXzDe9LXzADvV1PAEr65+HQX0H8S6t0cGK7LuRW0WI+RUSJhRBsoGpVUw==
+"@designliquido/delegua-json@^0.4.0":
+  version "0.4.0"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua-json/-/delegua-json-0.4.0.tgz#e68b31f6f2ec8a75bd11bf1fc3f28801c8ffc195"
+  integrity sha512-c1HwTJ46fQhbqnRPjZQ+e2g8wGkY5uQbK1x0AUtdFjVGnKfzEy0KgFZAtbqgiPdcnW5Xd2xFIQNp2LsrpeXIUA==
 
 "@designliquido/delegua-matematica@^0.4.0":
   version "0.4.0"
   resolved "https://registry.yarnpkg.com/@designliquido/delegua-matematica/-/delegua-matematica-0.4.0.tgz#b1b9e06f6bb20040c056503a258275533485b135"
   integrity sha512-h8KdfnSKG98otwzjLvwwFatMGcUQdaKVvS4DUAeIyrmmxQYjkwt1B6TfAvSn79TTXJznYD62qrnVLLNfzX/VOg==
 
-"@designliquido/delegua-matematica@^0.4.1":
-  version "0.4.1"
-  resolved "https://registry.yarnpkg.com/@designliquido/delegua-matematica/-/delegua-matematica-0.4.1.tgz#08d7d8b32b1b94ae262c8f39f838802227969cb8"
-  integrity sha512-b2ZsV6xc0/LuS1ZgW+UbQyO6AQKC9CB7CHnTvLlZazDww0eBXkByZSmn+KYrGEJYs+q9KdOH9RkkFwHiE9JOaw==
+"@designliquido/delegua-matematica@^0.5.0":
+  version "0.5.0"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua-matematica/-/delegua-matematica-0.5.0.tgz#5c80f9576c49abcfce742f81db4725c9e6041ee9"
+  integrity sha512-g6Q1rzVdKThaZjy2HPrAW36VC/EHglnW4yVzB0H8k/l1PjRDOm5GYjfT2tpJ4GahFZx1zDI+Ae+uN2n/dKXJzg==
 
-"@designliquido/delegua-tempo@^1.2.1":
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/@designliquido/delegua-tempo/-/delegua-tempo-1.2.1.tgz#079abb0593398d3e936668f5f9eee7154fbd0c59"
-  integrity sha512-UPXTDZslB0VvZKJBPYccqoVK6nP1O6RK4nhEgwCmw+TGQRD85dou0cWSDhlZ39BodceHHrIO1nwDfTzMzhF+8A==
+"@designliquido/delegua-tempo@^1.3.0":
+  version "1.3.0"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua-tempo/-/delegua-tempo-1.3.0.tgz#55bd7d255c1f433c43c4a0be07fbb86305bba0d6"
+  integrity sha512-+RB9KIKDPmNXDbCKJs1GnFyzXIG/QiXeYXmcRhkeMSMCNMhTQcLhqhsJjTwXMm0iqyXHrnsddP6rBYTT36TbkQ==
   dependencies:
     dayjs "^1.11.13"
 
@@ -404,10 +404,20 @@
     esprima "^4.0.1"
     lodash.clonedeep "^4.5.0"
 
-"@designliquido/delegua@^1.28.10", "@designliquido/delegua@^1.28.7":
+"@designliquido/delegua@^1.28.7":
   version "1.28.10"
   resolved "https://registry.yarnpkg.com/@designliquido/delegua/-/delegua-1.28.10.tgz#0d89ddfe7e93fac36d4c0dd52bf65bf93f4774b8"
   integrity sha512-QEa56WBkO+Bxvpd36Dd3LwRb62OWhU2zTmkXNK14palpE/OS5n1lO5mNNIKtwu8WGcR/Ew8AWiKbwFkBf8tuNA==
+  dependencies:
+    antlr4ts "^0.5.0-alpha.4"
+    browser-process-hrtime "^1.0.0"
+    esprima "^4.0.1"
+    lodash.clonedeep "^4.5.0"
+
+"@designliquido/delegua@^1.29.1":
+  version "1.29.1"
+  resolved "https://registry.yarnpkg.com/@designliquido/delegua/-/delegua-1.29.1.tgz#81bb45a3f40fdd53df07f06b1e45a7b4d8d90bfe"
+  integrity sha512-swMaxOqQs2qZGJ82rfzph7MK2ad9OwQBamlsL+YfZN5tZNdBqxK2R+z4dwWHjr/xQ5riHUZ5EEZCxYCQJwTI7w==
   dependencies:
     antlr4ts "^0.5.0-alpha.4"
     browser-process-hrtime "^1.0.0"
@@ -438,34 +448,34 @@
     sqlite "^5.1.1"
     sqlite3 "^5.1.7"
 
-"@designliquido/mapler@^0.7.21":
-  version "0.7.21"
-  resolved "https://registry.yarnpkg.com/@designliquido/mapler/-/mapler-0.7.21.tgz#e0a9d8d2e83350e5179361837dad3e31f75f258e"
-  integrity sha512-nx+am+cY+cI0CzXuzIuI+0+nb/5dboE41/G4O44FekQ5E3cGv99oPqj6YOpG9l+CG33TjQNXU3C6KTz81BDIwg==
+"@designliquido/mapler@^0.7.22":
+  version "0.7.22"
+  resolved "https://registry.yarnpkg.com/@designliquido/mapler/-/mapler-0.7.22.tgz#24c9c603e0fc4280690f6fbce92392db034933fb"
+  integrity sha512-Fd177Ck2IBlUV3DIQPFHPfYK3/KriyrTlACWCJ++V9AmshdrvoRbK7ya/E5TGhLY1PfgidWFt3sPoiRQLf6WXw==
   dependencies:
     lodash "^4.17.21"
     node-fetch "2"
 
-"@designliquido/portugol-studio@^0.11.21":
-  version "0.11.21"
-  resolved "https://registry.yarnpkg.com/@designliquido/portugol-studio/-/portugol-studio-0.11.21.tgz#c70e91fbcdc87635c2b8d9958caf910a3d422218"
-  integrity sha512-+IrOx8RJOvFEqVlN0LDZpk92TvM/WmFx9HiImoqh6yWN4fOvKQEUj1CeG6iIyATR8rZgFdAbJY1xtHKpfVNbhw==
+"@designliquido/portugol-studio@^0.11.22":
+  version "0.11.22"
+  resolved "https://registry.yarnpkg.com/@designliquido/portugol-studio/-/portugol-studio-0.11.22.tgz#bbc76b7a724e0062ef40336cd9dd69f43a48f0b4"
+  integrity sha512-fWI5a9TfW7L5YUOcOuH4I3AJeJLWacXALKWgcoPwxvpcpeTBMCzkwOMyauSoVU9vjbDSpnSOSKjrfNo5I2cKwA==
   dependencies:
     lodash "^4.17.21"
     node-fetch "2"
     xml2js "^0.6.2"
 
-"@designliquido/potigol@^0.11.22":
-  version "0.11.22"
-  resolved "https://registry.yarnpkg.com/@designliquido/potigol/-/potigol-0.11.22.tgz#daecc7b83ca9ecfa5efe3574b50769bb2b15bf61"
-  integrity sha512-3LX3UP+n6ZJItt2No78JUbug32RovHtaoXFstQS7eeD50JcF726EoQyXDdRl/Swiw3AQpbf0J34FVsaDbcE+Jw==
+"@designliquido/potigol@^0.11.23":
+  version "0.11.23"
+  resolved "https://registry.yarnpkg.com/@designliquido/potigol/-/potigol-0.11.23.tgz#c2170a21545e596739d725565626f6903c8ed1eb"
+  integrity sha512-T4mLCfjTZztijgxBrNPzXK0CRXmoh0UKOjJpVvSnRo0E1kajpSquvS5d8pam087xCqLbyk3bWNfEHV1tDfqZlA==
   dependencies:
     lodash "^4.17.21"
 
-"@designliquido/visualg@^0.9.20":
-  version "0.9.20"
-  resolved "https://registry.yarnpkg.com/@designliquido/visualg/-/visualg-0.9.20.tgz#ceb863348a19af63bae3aaa8ba13642f7c1eb4b5"
-  integrity sha512-EwfXMQQYXFEh+YTPgQdg8/7CpivXrVlkXWujX+GaZxlpB7RAWyYtcyfw9YrFsbxryx7TXBGcDrK9BSO6SDUvNw==
+"@designliquido/visualg@^0.9.22":
+  version "0.9.22"
+  resolved "https://registry.yarnpkg.com/@designliquido/visualg/-/visualg-0.9.22.tgz#083523853cc0e4cba2d48dfbee0e8489fc27b635"
+  integrity sha512-o3Lez2vYTJjkHnxiIzIcGv8nIse8HEJFg2iLus7iGCVn3K4h479s/yMQy6MUKDFth7RKLEb+CYWY5JBje5XKxA==
   dependencies:
     lodash "^4.17.21"
 
