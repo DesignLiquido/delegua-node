@@ -60,6 +60,16 @@ escreva(argumentos.obterArgumento("saida", "padrao.txt"))
             ehValor: true,
             documentacao: 'Quantidade de argumentos informados ao programa.',
         },
+        quantidadeArgumentos: {
+            argumentos: [],
+            tipoRetorno: 'inteiro',
+            documentacao: 'Quantidade de argumentos informados ao programa.',
+        },
+        argumento: {
+            argumentos: [{ nome: 'indice', tipo: 'inteiro' }],
+            tipoRetorno: 'texto',
+            documentacao: 'Argumento de índice `indice` (a partir de 0), ou texto vazio fora do intervalo.',
+        },
         temArgumento: {
             argumentos: [{ nome: 'nome', tipo: 'texto' }],
             tipoRetorno: 'lógico',
