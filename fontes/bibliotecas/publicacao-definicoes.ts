@@ -1,5 +1,9 @@
 import { BIBLIOTECAS_DELEGUA } from '../mecanismo-importacao-bibliotecas';
-import { DefinicaoMembroModuloEmbutido, definicoesModulosEmbutidos } from './definicoes-embutidas';
+import {
+    DefinicaoArgumentoModuloEmbutido,
+    DefinicaoMembroModuloEmbutido,
+    definicoesModulosEmbutidos,
+} from './definicoes-embutidas';
 
 /** Versão do formato de `definicoes-modulos.json`, lido por editores (`delegua-lsp`). */
 export const VERSAO_FORMATO_DEFINICOES_MODULOS = 1;
@@ -24,17 +28,37 @@ function normalizarTipo(tipo: unknown): string {
     return tiposNormalizados[tipo] ?? tipo;
 }
 
+/**
+ * Campos de um membro de `delegua-modulo` que mudam só o que é publicado, mantendo os tipos
+ * usados pelo avaliador sintático do delegua-node. Servem para publicar a interface da realização
+ * llvm quando o node a realiza com outros tipos: por exemplo, `opaco:json` para valores JSON, que
+ * no node são dicionários (e continuam aceitando acesso por índice).
+ */
+export interface PublicacaoMembroInterface {
+    /** Tipo de retorno publicado, no lugar de `tipoRetorno`. */
+    tipoRetornoPublicado?: string;
+    /** Argumentos publicados, no lugar de `argumentos` (ex.: quando a aridade do node é outra). */
+    argumentosPublicados?: (DefinicaoArgumentoModuloEmbutido & { tipoPublicado?: string })[];
+}
+
 /** Membro no formato publicado, a partir de uma definição embutida ou de um `delegua-modulo`. */
-function publicarMembro(membro: Partial<DefinicaoMembroModuloEmbutido>) {
-    const argumentos = Array.isArray(membro.argumentos) ? membro.argumentos : [];
+function publicarMembro(membro: Partial<DefinicaoMembroModuloEmbutido> & PublicacaoMembroInterface) {
+    const argumentos: (DefinicaoArgumentoModuloEmbutido & { tipoPublicado?: string })[] = Array.isArray(
+        membro.argumentosPublicados
+    )
+        ? membro.argumentosPublicados
+        : Array.isArray(membro.argumentos)
+          ? membro.argumentos
+          : [];
     return {
         argumentos: argumentos.map((argumento) => ({
             nome: argumento.nome,
-            tipo: normalizarTipo(argumento.tipo),
+            // `tipoPublicado`: tipo publicado do argumento, no lugar de `tipo`.
+            tipo: normalizarTipo(argumento.tipoPublicado ?? argumento.tipo),
             ...(argumento.documentacao ? { documentacao: argumento.documentacao } : {}),
             ...(argumento.obrigatorio === false ? { obrigatorio: false } : {}),
         })),
-        tipoRetorno: normalizarTipo(membro.tipoRetorno),
+        tipoRetorno: normalizarTipo(membro.tipoRetornoPublicado ?? membro.tipoRetorno),
         ...(membro.ehValor ? { ehValor: true } : {}),
         ...(typeof membro.documentacao === 'string' && membro.documentacao.trim()
             ? { documentacao: membro.documentacao }

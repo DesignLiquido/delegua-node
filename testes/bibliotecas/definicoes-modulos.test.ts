@@ -114,5 +114,35 @@ describe('Definições de módulos', () => {
                 },
             });
         });
+
+        it('publica os tipos e argumentos declarados para publicação, no lugar dos do node', () => {
+            const publicado = publicarManifesto({
+                abrir: {
+                    tipoRetorno: 'Arquivo',
+                    tipoRetornoPublicado: 'opaco:arquivo',
+                    funcao: () => 0,
+                    argumentos: [{ nome: 'arquivo', tipo: 'Arquivo', tipoPublicado: 'opaco:arquivo' }],
+                },
+                cifrar: {
+                    tipoRetorno: 'qualquer',
+                    funcao: () => 0,
+                    argumentos: [{ nome: 'texto', tipo: 'texto' }],
+                    argumentosPublicados: [
+                        { nome: 'texto', tipo: 'texto' },
+                        { nome: 'chave', tipo: 'texto' },
+                    ],
+                },
+            });
+            expect(publicado.membros).toEqual({
+                abrir: { argumentos: [{ nome: 'arquivo', tipo: 'opaco:arquivo' }], tipoRetorno: 'opaco:arquivo' },
+                cifrar: {
+                    argumentos: [
+                        { nome: 'texto', tipo: 'texto' },
+                        { nome: 'chave', tipo: 'texto' },
+                    ],
+                    tipoRetorno: 'qualquer',
+                },
+            });
+        });
     });
 });
