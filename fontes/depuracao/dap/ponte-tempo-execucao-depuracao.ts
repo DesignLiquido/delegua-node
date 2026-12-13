@@ -86,6 +86,9 @@ export class PonteTempoExecucaoDepuracaoDelegua implements PonteTempoExecucaoDep
 
         this.interpretador = this.nucleoExecucao.interpretador as InterpretadorComDepuracaoInterface;
         this.interpretador.pontoDeParadaAtivo = false;
+        // O interpretador chama `finalizacaoDaExecucao` ao fim do programa. No DAP, o término
+        // é comunicado pelo retorno nulo das instruções, então não há nada a finalizar aqui.
+        (this.interpretador as any).finalizacaoDaExecucao = () => {};
 
         await this.nucleoExecucao.carregarEExecutarArquivo(this.configuracaoLancamento.programa);
         this.aplicarPontosParadaNoInterpretador();

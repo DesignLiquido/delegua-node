@@ -2,7 +2,7 @@ import { ImportarComoConstruto } from "@designliquido/delegua/construtos";
 import { Importar } from "@designliquido/delegua/declaracoes";
 import { DeleguaModulo, FuncaoPadrao } from "@designliquido/delegua/interpretador/estruturas";
 
-import comumAncestral from "@designliquido/portugol-studio/interpretador/comum";
+import * as comumAncestral from "@designliquido/portugol-studio/interpretador/comum";
 
 import * as arquivos from '../../bibliotecas/dialetos/portugol-studio/arquivos';
 import * as internet from '../../bibliotecas/dialetos/portugol-studio/internet';

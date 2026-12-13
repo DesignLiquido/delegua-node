@@ -16,6 +16,15 @@ export default async (): Promise<Config.InitialOptions> => {
         },
         testEnvironment: 'node',
         coverageReporters: ['json-summary', 'lcov', 'text', 'text-summary'],
+        coveragePathIgnorePatterns: ['/node_modules/', '<rootDir>/testes/'],
+        coverageThreshold: {
+            global: {
+                lines: 80,
+                statements: 80,
+                functions: 75,
+                branches: 60,
+            },
+        },
         detectOpenHandles: true,
         moduleNameMapper: {
             '^canvas$': '<rootDir>/testes/mocks/canvas.ts',
