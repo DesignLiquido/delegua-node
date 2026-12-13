@@ -219,10 +219,10 @@ describe('Mecanismo de importação de bibliotecas: cenários com dublês', () =
     });
 
     describe('Manifesto `delegua-modulo`', () => {
-        it('deve montar funções, classes e objetos a partir do manifesto', () => {
+        it('deve montar funções, classes e objetos a partir do manifesto', async () => {
             const mecanismo = carregarMecanismo();
 
-            const modulo = mecanismo.carregarBibliotecaDelegua('pacote-ficticio-manifesto');
+            const modulo = await mecanismo.carregarBibliotecaDelegua('pacote-ficticio-manifesto');
 
             expect(modulo.nome).toBe('pacote-ficticio-manifesto');
 
@@ -322,6 +322,28 @@ describe('Mecanismo de importação de bibliotecas: cenários com dublês', () =
                 await expect(mecanismo.default('pacote-que-nao-existe-em-lugar-nenhum')).rejects.toMatchObject({
                     mensagem: expect.stringContaining(
                         'Biblioteca pacote-que-nao-existe-em-lugar-nenhum não encontrada para importação'
+                    ),
+                });
+            });
+
+            it('carregarBibliotecaDelegua deve recorrer à instalação global quando não há manifesto local', async () => {
+                execSyncFalso.mockReturnValue(diretorioGlobal);
+                const mecanismo = carregarMecanismo();
+
+                const modulo = await mecanismo.carregarBibliotecaDelegua('pacote-aninhado-ficticio');
+
+                expect(modulo.constructor.name).toBe('DeleguaModulo');
+                expect(modulo.nome).toBe('pacote-aninhado-ficticio');
+                expect(modulo.componentes['valor']).toBe(3);
+            });
+
+            it('carregarBibliotecaDelegua deve lançar erro quando a biblioteca não existe localmente nem globalmente', async () => {
+                execSyncFalso.mockReturnValue(diretorioGlobal);
+                const mecanismo = carregarMecanismo();
+
+                await expect(mecanismo.carregarBibliotecaDelegua('biblioteca-delegua-inexistente')).rejects.toMatchObject({
+                    mensagem: expect.stringContaining(
+                        'Biblioteca "biblioteca-delegua-inexistente" não encontrada para importação, nem por referência local, nem por instalação global.'
                     ),
                 });
             });

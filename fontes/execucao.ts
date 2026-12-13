@@ -144,6 +144,17 @@ const principal = async () => {
             }
         } else {
             if (codigoOuNomeArquivo === '-') {
+                // `-` lê o programa da entrada padrão até o fim do fluxo. Se a entrada padrão é
+                // um terminal, nada foi redirecionado e a leitura ficaria aguardando indefinidamente.
+                if (process.stdin.isTTY) {
+                    console.error(
+                        'Erro: `-` lê o código da entrada padrão, mas nenhum conteúdo foi redirecionado para ela. ' +
+                        'Exemplo: `echo "escreva(1)" | delegua -`. Para o modo interativo, execute `delegua` sem argumentos.'
+                    );
+                    process.exitCode = 1;
+                    return;
+                }
+
                 let codigo = '';
                 for await (const chunk of process.stdin) {
                     codigo += chunk;

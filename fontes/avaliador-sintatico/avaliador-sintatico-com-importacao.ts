@@ -144,11 +144,11 @@ export class AvaliadorSintaticoComImportacao extends AvaliadorSintatico {
         return componente;
     };
 
-    protected importarBibliotecaNode(literalCaminho: Literal): ImportarBiblioteca {
+    protected async importarBibliotecaNode(literalCaminho: Literal): Promise<ImportarBiblioteca> {
         const caminhoTexto = String(literalCaminho.valor);
         const bibliotecaResolvida = verificarModulosDelegua(caminhoTexto);
         if (bibliotecaResolvida) {
-            const moduloResolvido = carregarBibliotecaDelegua(bibliotecaResolvida as string);
+            const moduloResolvido = await carregarBibliotecaDelegua(bibliotecaResolvida as string);
 
             this.primitivasConhecidas[caminhoTexto] = {};
             for (const [nomeComponente, dadosComponente] of Object.entries(moduloResolvido.componentes)) {
@@ -309,7 +309,7 @@ export class AvaliadorSintaticoComImportacao extends AvaliadorSintatico {
         const literalCaminho = caminho as Literal;
         const caminhoPacote = this.resolverPacotePacoteca(literalCaminho, simboloAbertura);
         if (!caminhoPacote && !String(literalCaminho.valor).endsWith('.delegua')) {
-            return this.importarBibliotecaNode(literalCaminho);
+            return await this.importarBibliotecaNode(literalCaminho);
         }
 
         return await this.logicaComumImportacaoModulo(literalCaminho, simboloAbertura, caminhoPacote ?? undefined);
@@ -387,7 +387,7 @@ export class AvaliadorSintaticoComImportacao extends AvaliadorSintatico {
 
                 return new Const(
                     declaracaoResolvida.simboloTudo,
-                    this.importarBibliotecaNode(literalCaminho),
+                    await this.importarBibliotecaNode(literalCaminho),
                     'módulo',
                     true,
                     declaracaoResolvida.decoradores
@@ -439,7 +439,7 @@ export class AvaliadorSintaticoComImportacao extends AvaliadorSintatico {
             }
 
             // Biblioteca Node conhecida: não há arquivo .delegua a carregar.
-            const importacaoBiblioteca = this.importarBibliotecaNode(literalCaminho);
+            const importacaoBiblioteca = await this.importarBibliotecaNode(literalCaminho);
             constantesImportadas.push(
                 new Const(
                     simboloReservadoModulo,
