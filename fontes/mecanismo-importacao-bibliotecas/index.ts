@@ -29,15 +29,14 @@ const cachePacotes = {
     modulos: new Map<string, any>()
 };
 
-export const carregarBibliotecaDelegua = (nome: string) => {
+export const carregarBibliotecaDelegua = async (nome: string): Promise<DeleguaModulo> => {
+    let dadosDoManifesto: any;
     try {
-        const dadosDoManifesto = require(nome + '/delegua-modulo');
-        const primeiroManifesto = Object.entries(dadosDoManifesto)[0];
-        return modularizarBibliotecaPorManifesto(primeiroManifesto[1] as any, nome);
+        dadosDoManifesto = require(nome + '/delegua-modulo');
     } catch (erro: any) {
         // Biblioteca não existe localmente. Tentar importação global.
         try {
-            const dadosDoModulo = importarPacoteDeleguaCompleto(nome);
+            const dadosDoModulo = await importarPacoteDeleguaCompleto(nome);
             return modularizarBibliotecaNpmPadrao(dadosDoModulo, nome);
         } catch (erro2: any) {
             throw new ErroEmTempoDeExecucao(
@@ -47,6 +46,9 @@ export const carregarBibliotecaDelegua = (nome: string) => {
             );
         }
     }
+
+    const primeiroManifesto = Object.entries(dadosDoManifesto)[0];
+    return modularizarBibliotecaPorManifesto(primeiroManifesto[1] as any, nome);
 };
 
 const montarFuncaoPadraoDeManifesto = (dadosMetodo: {
@@ -229,7 +231,7 @@ const importarPacoteCaminhoBase = async (caminhoRelativo: string) => {
 };
 
 const importarPacoteDeleguaCompleto = async (nome: string) => {
-    return await importarPacoteCaminhoBase(`delegua\\node_modules\\${nome}`);
+    return await importarPacoteCaminhoBase(caminho.join('delegua', 'node_modules', nome));
 };
 
 const importarPacoteExternoCompleto = async (nome: string) => {
@@ -364,6 +366,6 @@ export default async function (nome: string) {
 
     const nomeBibliotecaResolvido: string | boolean = verificarModulosDelegua(nome);
     return nomeBibliotecaResolvido
-        ? carregarBibliotecaDelegua(String(nomeBibliotecaResolvido))
+        ? await carregarBibliotecaDelegua(String(nomeBibliotecaResolvido))
         : await carregarBiblioteca(nome, nome);
 }

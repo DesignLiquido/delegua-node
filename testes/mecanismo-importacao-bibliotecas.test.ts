@@ -38,8 +38,8 @@ describe('Mecanismo de importação de bibliotecas', () => {
     });
 
     describe('carregarBibliotecaDelegua', () => {
-        it('Deve carregar biblioteca delegua instalada (matematica)', () => {
-            const modulo = carregarBibliotecaDelegua('@designliquido/delegua-matematica');
+        it('Deve carregar biblioteca delegua instalada (matematica)', async () => {
+            const modulo = await carregarBibliotecaDelegua('@designliquido/delegua-matematica');
             expect(modulo).toBeDefined();
             expect(modulo.componentes).toBeDefined();
         });

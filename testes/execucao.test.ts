@@ -1,3 +1,5 @@
+import { Readable } from 'stream';
+
 import { inferirDialetoPorExtensao, extensoesDialetos, principal } from '../fontes/execucao';
 import { Delegua } from '../fontes/delegua';
 import { AdaptadorDapDelegua } from '../fontes/depuracao';
@@ -137,6 +139,64 @@ describe('principal', () => {
             process.exitCode = codigoAnterior;
             consoleError.mockRestore();
         }
+    });
+
+    describe('`-` (código pela entrada padrão)', () => {
+        let descritorStdinOriginal: PropertyDescriptor | undefined;
+
+        const substituirStdin = (entrada: any) => {
+            Object.defineProperty(process, 'stdin', { value: entrada, configurable: true, writable: true });
+        };
+
+        beforeEach(() => {
+            descritorStdinOriginal = Object.getOwnPropertyDescriptor(process, 'stdin');
+        });
+
+        afterEach(() => {
+            if (descritorStdinOriginal) {
+                Object.defineProperty(process, 'stdin', descritorStdinOriginal);
+            }
+        });
+
+        it('exibe erro em vez de aguardar indefinidamente quando a entrada padrão é um terminal', async () => {
+            const codigoAnterior = process.exitCode;
+            const consoleError = jest.spyOn(console, 'error').mockImplementation();
+            const leituraFalsa = jest.fn();
+            substituirStdin({
+                isTTY: true,
+                [Symbol.asyncIterator]: leituraFalsa,
+            });
+            process.argv = ['node', 'delegua', '-'];
+
+            try {
+                await principal();
+                expect(leituraFalsa).not.toHaveBeenCalled();
+                expect(consoleError).toHaveBeenCalledWith(
+                    expect.stringContaining('nenhum conteúdo foi redirecionado')
+                );
+                expect(process.exitCode).toBe(1);
+                expect(mockDelegua.executarCodigoComoArgumento).not.toHaveBeenCalled();
+                expect(mockDelegua.iniciarLair).not.toHaveBeenCalled();
+            } finally {
+                process.exitCode = codigoAnterior;
+                consoleError.mockRestore();
+            }
+        });
+
+        it('executa o código redirecionado para a entrada padrão', async () => {
+            substituirStdin(Readable.from(['escreva(', '1)']));
+            process.argv = ['node', 'delegua', '-'];
+
+            await principal();
+
+            expect(mockDelegua.executarCodigoComoArgumento).toHaveBeenCalledWith(
+                'escreva(1)',
+                'delegua',
+                false,
+                false,
+                []
+            );
+        });
     });
 
     it('sem argumentos inicia modo LAIR', async () => {
