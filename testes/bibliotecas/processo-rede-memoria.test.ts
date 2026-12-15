@@ -7,6 +7,7 @@ import {
     ehTerminalDescritor,
     nomeArquitetura,
     nomeSistemaOperacional,
+    normalizarTecla,
     prepararExecucao,
     resolverProgramaWindows,
 } from '../../fontes/bibliotecas/processo';
@@ -105,6 +106,18 @@ describe('Biblioteca processo', () => {
         expect(await chamar(modulo, 'definirVariavelAmbiente', 'DELEGUA_TESTE_X', '1')).toBe(true);
         expect(await chamar(modulo, 'variavelAmbiente', 'DELEGUA_TESTE_X')).toBe('1');
         delete process.env.DELEGUA_TESTE_X;
+    });
+
+    it('normalizarTecla: mapeia setas, enter, esc, ctrl+c e caracteres comuns', () => {
+        expect(normalizarTecla(undefined, { name: 'up' })).toBe('cima');
+        expect(normalizarTecla(undefined, { name: 'down' })).toBe('baixo');
+        expect(normalizarTecla(undefined, { name: 'left' })).toBe('esquerda');
+        expect(normalizarTecla(undefined, { name: 'right' })).toBe('direita');
+        expect(normalizarTecla('\r', { name: 'return' })).toBe('enter');
+        expect(normalizarTecla('\x1b', { name: 'escape' })).toBe('esc');
+        expect(normalizarTecla('\x03', { name: 'c', ctrl: true })).toBe('ctrl+c');
+        expect(normalizarTecla(' ', { name: 'space' })).toBe('espaco');
+        expect(normalizarTecla('a', { name: 'a' })).toBe('a');
     });
 });
 

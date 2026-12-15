@@ -1,6 +1,7 @@
 import * as processoFilho from 'child_process';
 import * as caminho from 'path';
 import * as sistemaArquivos from 'fs';
+import * as readline from 'readline';
 
 import { DeleguaModulo, FuncaoPadrao } from '@designliquido/delegua/interpretador/estruturas';
 
@@ -150,6 +151,75 @@ export function prepararExecucao(
     };
 }
 
+export function normalizarTecla(
+    str: string | undefined,
+    tecla: { name?: string; ctrl?: boolean; sequence?: string } | undefined
+): string {
+    if ((tecla?.ctrl && tecla.name === 'c') || str === '\x03') return 'ctrl+c';
+    switch (tecla?.name) {
+        case 'up':
+            return 'cima';
+        case 'down':
+            return 'baixo';
+        case 'left':
+            return 'esquerda';
+        case 'right':
+            return 'direita';
+        case 'return':
+        case 'enter':
+            return 'enter';
+        case 'escape':
+            return 'esc';
+        case 'backspace':
+            return 'backspace';
+        case 'tab':
+            return 'tab';
+        case 'space':
+            return 'espaco';
+    }
+    if (str === ' ') return 'espaco';
+    return str ?? tecla?.sequence ?? '';
+}
+
+function lerTeclaEntrada(interpretador?: any): Promise<string> {
+    const entrada = process.stdin;
+    if (!entrada || entrada.destroyed || entrada.readableEnded) {
+        return Promise.resolve('');
+    }
+    if (interpretador?.interfaceEntradaSaida?.pause) {
+        interpretador.interfaceEntradaSaida.pause();
+    }
+    readline.emitKeypressEvents(entrada);
+    const eraBruto = Boolean((entrada as any).isRaw);
+    if (entrada.isTTY && typeof (entrada as any).setRawMode === 'function') {
+        (entrada as any).setRawMode(true);
+    }
+    entrada.resume();
+
+    return new Promise<string>((resolver) => {
+        const limpar = () => {
+            entrada.removeListener('keypress', aoPressionar);
+            entrada.removeListener('end', aoEncerrar);
+            entrada.removeListener('close', aoEncerrar);
+            if (entrada.isTTY && typeof (entrada as any).setRawMode === 'function') {
+                (entrada as any).setRawMode(eraBruto);
+            }
+            entrada.pause();
+        };
+        const aoPressionar = (str: string, tecla: readline.Key) => {
+            limpar();
+            resolver(normalizarTecla(str, tecla));
+        };
+        const aoEncerrar = () => {
+            limpar();
+            resolver('');
+        };
+        entrada.once('keypress', aoPressionar);
+        entrada.once('end', aoEncerrar);
+        entrada.once('close', aoEncerrar);
+    });
+}
+
 export function criarModuloProcesso(): DeleguaModulo {
     const modulo = new DeleguaModulo('processo');
     let ultimoCodigoSaida = 0;
@@ -206,6 +276,7 @@ export function criarModuloProcesso(): DeleguaModulo {
             },
         ],
         ehTerminal: [1, async (_interpretador: any, descritor: number) => ehTerminalDescritor(Number(descritor))],
+        lerTecla: [0, async (interpretador: any) => lerTeclaEntrada(interpretador)],
         sistemaOperacional: [0, async () => nomeSistemaOperacional()],
         arquitetura: [0, async () => nomeArquitetura()],
         variavelAmbiente: [1, async (_interpretador: any, nome: string) => (nome ? process.env[nome] ?? null : null)],
